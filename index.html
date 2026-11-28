@@ -1,0 +1,3444 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Zahroyim • 29-Noyabr — Tug‘ilgan Kuning Bilan</title>
+
+  <!-- Google Fonts: Cinzel Decorative, Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — "NOOR & HILOL" (Cosmic Night Emerald & Champagne Gold)
+       ========================================================================== */
+    :root {
+      --bg-deep: #03090a;
+      --bg-mid: #061316;
+      --bg-elevated: #0a1f24;
+      --gold-champagne: #f3d58d;
+      --gold-rich: #d4af37;
+      --gold-light: #fff1c9;
+      --pearl: #f7f4ec;
+      --pearl-muted: rgba(247, 244, 236, 0.78);
+      --rose-gold: #e8b4a8;
+      --glass-bg: rgba(6, 19, 22, 0.62);
+      --glass-bg-strong: rgba(8, 25, 30, 0.84);
+      --border-gold: rgba(243, 213, 141, 0.24);
+      --border-gold-strong: rgba(255, 241, 201, 0.56);
+      --font-display: 'Cinzel Decorative', Georgia, serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 9999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-deep);
+      color: var(--pearl);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Ultra-High-Format Full-Screen Cosmic Starfield Canvas */
+    #cosmosCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Global Celebration Burst Overlay */
+    #global-fx {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 250;
+      pointer-events: none;
+    }
+
+    /* Top Golden Scroll Progress Line */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 160;
+      background: linear-gradient(90deg, var(--gold-rich), var(--gold-light), var(--rose-gold), var(--gold-champagne));
+      box-shadow: 0 0 16px rgba(255, 241, 201, 0.85);
+      transition: width 0.08s linear;
+    }
+
+    /* Floating Gold Audio Pill */
+    .audio-pill {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 150;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(5, 16, 19, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      transition: all 0.25s ease;
+    }
+
+    .audio-pill:hover {
+      border-color: var(--border-gold-strong);
+      transform: translateY(-1px);
+      color: var(--pearl);
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 13px;
+    }
+
+    .eq-bars span {
+      width: 2.5px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--gold-champagne);
+      transition: height 0.2s ease;
+    }
+
+    .audio-pill.playing .eq-bars span {
+      animation: eqPulse 0.95s ease-in-out infinite;
+    }
+    .audio-pill.playing .eq-bars span:nth-child(2) { animation-delay: 0.16s; }
+    .audio-pill.playing .eq-bars span:nth-child(3) { animation-delay: 0.32s; }
+    .audio-pill.playing .eq-bars span:nth-child(4) { animation-delay: 0.48s; }
+
+    @keyframes eqPulse {
+      0%, 100% { height: 4px; }
+      50% { height: 13px; }
+    }
+
+    /* Typography & Utility Classes */
+    .gold-gradient {
+      background: linear-gradient(135deg, #fffdf8 0%, var(--gold-light) 35%, var(--gold-champagne) 70%, var(--rose-gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    main {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+    }
+
+    section {
+      position: relative;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 96px 20px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(243, 213, 141, 0.08);
+      border: 1px solid rgba(243, 213, 141, 0.28);
+      color: var(--gold-light);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 5vw, 3.6rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      max-width: 650px;
+      margin: 0 auto;
+      color: var(--pearl-muted);
+      font-size: clamp(0.95rem, 2vw, 1.05rem);
+      line-height: 1.75;
+    }
+
+    /* Ornamental Glass Card with Islamic Corner Filigree */
+    .ornate-card {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(247, 244, 236, 0.08);
+    }
+
+    .corner-filigree {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      pointer-events: none;
+      opacity: 0.58;
+    }
+    .corner-filigree.tl { top: 10px; left: 10px; }
+    .corner-filigree.tr { top: 10px; right: 10px; transform: scaleX(-1); }
+    .corner-filigree.bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+    .corner-filigree.br { bottom: 10px; right: 10px; transform: scale(-1, -1); }
+
+    /* Buttons */
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 25px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-gold-strong);
+      background: linear-gradient(135deg, rgba(243, 213, 141, 0.16), rgba(232, 180, 168, 0.1));
+      color: var(--gold-light);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+      touch-action: manipulation;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, rgba(243, 213, 141, 0.3), rgba(232, 180, 168, 0.2));
+      color: var(--pearl);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), 0 0 22px rgba(243, 213, 141, 0.24);
+    }
+
+    .btn-gold.solid {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-champagne));
+      color: #061316;
+      border-color: #fff8e3;
+    }
+
+    .btn-gold.solid:hover {
+      box-shadow: 0 12px 32px rgba(243, 213, 141, 0.44);
+      color: #03090a;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Arabesque Divider */
+    .arabesque-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 0 auto 22px;
+      width: min(100%, 360px);
+      opacity: 0.78;
+    }
+    .arabesque-divider span {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-champagne), transparent);
+    }
+
+    /* ==========================================================================
+       2. SECTION 1: ARABESQUE GATE + COUNTDOWN LOCK SCREEN
+       ========================================================================== */
+    #gateway {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #gateway.done {
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .curtain {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      background: radial-gradient(circle at 50% 45%, #0c252c 0%, #061316 55%, #020708 100%);
+      transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
+      overflow: hidden;
+    }
+    .curtain.left {
+      left: 0;
+      border-right: 1px solid rgba(243, 213, 141, 0.32);
+    }
+    .curtain.right {
+      right: 0;
+      border-left: 1px solid rgba(243, 213, 141, 0.32);
+    }
+
+    .curtain::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.12;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23f3d58d' stroke-width='0.8'%3E%3Cpolygon points='40,4 50,30 76,40 50,50 40,76 30,50 4,40 30,30'/%3E%3Ccircle cx='40' cy='40' r='12'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 80px 80px;
+    }
+
+    #gateway.opening .curtain.left { transform: translateX(-102%); }
+    #gateway.opening .curtain.right { transform: translateX(102%); }
+
+    .gateway-center {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      padding: 24px;
+      width: 100%;
+      max-width: 660px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    #gateway.opening .gateway-center {
+      opacity: 0;
+      transform: scale(1.12);
+    }
+
+    .gateway-kicker {
+      font-size: 0.82rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-champagne);
+      margin-bottom: 14px;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(243, 213, 141, 0.24);
+      background: rgba(243, 213, 141, 0.06);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .gateway-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 5.2vw, 3rem);
+      font-weight: 600;
+      max-width: 580px;
+      line-height: 1.24;
+      margin-bottom: 14px;
+    }
+
+    .gateway-prompt {
+      color: var(--pearl-muted);
+      font-size: 0.96rem;
+      max-width: 460px;
+      line-height: 1.65;
+      margin-bottom: 30px;
+    }
+
+    /* Countdown Timer Panel */
+    .countdown-panel {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      animation: popReveal 0.7s ease forwards;
+    }
+
+    .countdown-panel.active {
+      display: flex;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(66px, 108px));
+      gap: 12px;
+      justify-content: center;
+      width: 100%;
+      margin-bottom: 24px;
+    }
+
+    .cd-box {
+      position: relative;
+      padding: 18px 8px 14px;
+      border-radius: 18px;
+      background: linear-gradient(160deg, rgba(14, 42, 49, 0.82), rgba(5, 16, 19, 0.94));
+      border: 1px solid rgba(243, 213, 141, 0.36);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 241, 201, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cd-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 0%, rgba(255, 241, 201, 0.14), transparent 65%);
+      pointer-events: none;
+    }
+
+    .cd-num {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 6vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold-light);
+      text-shadow: 0 0 22px rgba(243, 213, 141, 0.42);
+    }
+
+    .cd-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+    }
+
+    .countdown-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      background: rgba(243, 213, 141, 0.08);
+      border: 1px solid rgba(243, 213, 141, 0.28);
+      color: var(--pearl-muted);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      box-shadow: 0 0 12px var(--gold-light);
+      animation: dotPulse 1.4s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
+    }
+
+    /* Unlock Medallion Panel */
+    .unlock-panel {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      animation: popReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .unlock-panel.active {
+      display: flex;
+    }
+
+    .hold-medallion-wrap {
+      position: relative;
+      width: 164px;
+      height: 164px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    .hold-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    .hold-track {
+      fill: none;
+      stroke: rgba(243, 213, 141, 0.2);
+      stroke-width: 3;
+    }
+
+    .hold-fill {
+      fill: none;
+      stroke: url(#gateGoldGrad);
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      stroke-dasharray: 465;
+      stroke-dashoffset: 465;
+      filter: drop-shadow(0 0 10px rgba(255, 241, 201, 0.85));
+    }
+
+    .medallion-btn {
+      width: 134px;
+      height: 134px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 241, 201, 0.56);
+      background: radial-gradient(circle at 30% 25%, rgba(243, 213, 141, 0.24), rgba(5, 16, 19, 0.95));
+      color: var(--gold-light);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: 0 0 40px rgba(243, 213, 141, 0.22), inset 0 0 22px rgba(243, 213, 141, 0.14);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .medallion-btn.holding {
+      transform: scale(0.93);
+      box-shadow: 0 0 56px rgba(255, 241, 201, 0.58);
+    }
+
+    .medallion-date {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .quick-open {
+      margin-top: 22px;
+      font-size: 0.84rem;
+      color: rgba(247, 244, 236, 0.58);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+    .quick-open:hover {
+      color: var(--gold-light);
+    }
+
+    /* ==========================================================================
+       3. SECTION 2: 3D INTERACTIVE PARTICLE MORPHING HERO
+       ========================================================================== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 74px;
+      padding-bottom: 52px;
+      text-align: center;
+    }
+
+    .hero-canvas-stage {
+      position: relative;
+      width: 100%;
+      max-width: 1040px;
+      height: clamp(235px, 39vh, 385px);
+      margin: 0 auto 14px;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+
+    #hero-particle-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .morph-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(6, 19, 22, 0.76);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(14px);
+      margin-bottom: 28px;
+    }
+
+    .morph-btn {
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--pearl-muted);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.28s ease;
+    }
+
+    .morph-btn.active {
+      background: linear-gradient(135deg, rgba(243, 213, 141, 0.28), rgba(232, 180, 168, 0.18));
+      color: var(--gold-light);
+      box-shadow: 0 0 18px rgba(243, 213, 141, 0.22);
+    }
+
+    .hero-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 5.2vw, 3.6rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .hero-sub {
+      font-family: var(--font-serif);
+      font-size: clamp(1.22rem, 2.8vw, 1.75rem);
+      font-style: italic;
+      color: rgba(247, 244, 236, 0.92);
+      max-width: 690px;
+      margin: 0 auto 36px;
+      line-height: 1.5;
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--pearl-muted);
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      animation: floatSoft 2.8s ease-in-out infinite;
+    }
+
+    .scroll-pill {
+      width: 22px;
+      height: 36px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(243, 213, 141, 0.6);
+      display: flex;
+      justify-content: center;
+      padding-top: 6px;
+    }
+
+    .scroll-pill span {
+      width: 3px;
+      height: 7px;
+      border-radius: 2px;
+      background: var(--gold-light);
+      animation: dotDrop 1.8s ease-in-out infinite;
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes dotDrop {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(11px); opacity: 0; }
+    }
+
+    /* ==========================================================================
+       4. SECTION 3: "SENING ISMINGDAGI NUR" (3D TILT CRESCENT CREST)
+       ========================================================================== */
+    .noor-showcase {
+      padding: clamp(32px, 5vw, 56px);
+      display: grid;
+      grid-template-columns: 0.95fr 1.15fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .noor-showcase {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .emblem-stage {
+      perspective: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 290px;
+    }
+
+    .emblem-3d {
+      position: relative;
+      width: 265px;
+      height: 265px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out;
+    }
+
+    .emblem-halo {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 213, 141, 0.25) 0%, rgba(243, 213, 141, 0.05) 55%, transparent 74%);
+      box-shadow: 0 0 64px rgba(243, 213, 141, 0.2);
+      animation: haloPulse 4.5s ease-in-out infinite;
+    }
+
+    .emblem-ring {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 241, 201, 0.44);
+      animation: spinSlow 32s linear infinite;
+    }
+
+    .emblem-name {
+      position: relative;
+      z-index: 3;
+      font-family: var(--font-display);
+      font-size: 2.35rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      transform: translateZ(34px);
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.72), 0 0 24px rgba(255, 241, 201, 0.48);
+    }
+
+    @keyframes haloPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.07); opacity: 1; }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .noor-text h3 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+      color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+
+    .noor-text p {
+      color: var(--pearl-muted);
+      line-height: 1.84;
+      font-size: 1.02rem;
+      margin-bottom: 24px;
+    }
+
+    .virtue-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 860px) {
+      .virtue-pills { justify-content: center; }
+    }
+
+    .virtue-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, rgba(243, 213, 141, 0.14), rgba(232, 180, 168, 0.08));
+      border: 1px solid rgba(243, 213, 141, 0.35);
+      color: var(--pearl);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       5. SECTION 4: INTERACTIVE 3-TIER PEARL & GOLD BIRTHDAY CAKE
+       ========================================================================== */
+    .cake-card {
+      padding: clamp(32px, 5vw, 52px) 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .cake-stage {
+      position: relative;
+      width: min(100%, 340px);
+      margin: 12px auto 24px;
+      user-select: none;
+    }
+
+    .cake-ambient-glow {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 120px;
+      background: radial-gradient(circle, rgba(255, 224, 130, 0.42), rgba(243, 213, 141, 0.1) 60%, transparent 78%);
+      filter: blur(18px);
+      transition: opacity 0.6s ease;
+      pointer-events: none;
+    }
+
+    .cake-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      position: relative;
+      z-index: 2;
+    }
+
+    .svg-candle { cursor: pointer; }
+
+    .svg-flame {
+      transform-box: fill-box;
+      transform-origin: 50% 90%;
+      animation: flameDance 0.18s infinite alternate ease-in-out;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .svg-candle.blown .svg-flame {
+      opacity: 0;
+      transform: scale(0.05);
+      animation: none;
+    }
+
+    .svg-smoke {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .svg-candle.blown .svg-smoke {
+      animation: smokeFloat 1.8s ease-out forwards;
+    }
+
+    @keyframes flameDance {
+      0% { transform: scale(1, 1) skewX(-2deg); }
+      100% { transform: scale(0.94, 1.09) skewX(2.5deg); }
+    }
+
+    @keyframes smokeFloat {
+      0% { opacity: 0.78; transform: translateY(0) scale(0.6); }
+      55% { opacity: 0.38; transform: translateY(-22px) translateX(5px) scale(1.6); }
+      100% { opacity: 0; transform: translateY(-48px) translateX(-6px) scale(2.4); }
+    }
+
+    .cake-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .breath-meter {
+      width: 100%;
+      max-width: 310px;
+      margin: 18px auto 0;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .breath-meter.active { display: flex; }
+
+    .breath-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 99px;
+      background: rgba(247, 244, 236, 0.1);
+      border: 1px solid rgba(243, 213, 141, 0.3);
+      overflow: hidden;
+    }
+
+    .breath-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--rose-gold), var(--gold-champagne), var(--gold-light));
+      box-shadow: 0 0 12px rgba(255, 241, 201, 0.7);
+      transition: width 0.06s linear;
+    }
+
+    .cake-hint {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: var(--pearl-muted);
+      min-height: 24px;
+    }
+
+    .dua-banner {
+      margin-top: 22px;
+      padding: 20px 28px;
+      max-width: 680px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(243, 213, 141, 0.18), rgba(232, 180, 168, 0.12));
+      border: 1px solid var(--border-gold-strong);
+      font-family: var(--font-serif);
+      font-size: clamp(1.28rem, 3vw, 1.75rem);
+      line-height: 1.5;
+      color: var(--gold-light);
+      display: none;
+    }
+
+    .dua-banner.show {
+      display: inline-block;
+      animation: popReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes popReveal {
+      0% { opacity: 0; transform: scale(0.92) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* ==========================================================================
+       6. SECTION 5: "SENGA ATALGAN YETTI YULDUZ" (CRESCENT CONSTELLATION)
+       ========================================================================== */
+    .constellation-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .constellation-canvas-box {
+      position: relative;
+      width: 100%;
+      height: clamp(320px, 46vw, 430px);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      background: radial-gradient(circle at 50% 45%, rgba(15, 45, 53, 0.85) 0%, rgba(5, 17, 21, 0.92) 68%, rgba(2, 8, 10, 0.96) 100%);
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.65), 0 22px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    #constellation-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: pointer;
+    }
+
+    .constellation-counter {
+      position: absolute;
+      top: 16px;
+      left: 18px;
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      background: rgba(3, 9, 10, 0.78);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      pointer-events: none;
+    }
+
+    .dua-display-card {
+      padding: 28px 30px;
+      text-align: center;
+    }
+
+    .dua-card-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 3.6vw, 2.15rem);
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .dua-card-text {
+      max-width: 720px;
+      margin: 0 auto;
+      color: var(--pearl-muted);
+      font-size: 1.02rem;
+      line-height: 1.82;
+    }
+
+    .hidden-blessing {
+      margin-top: 18px;
+      padding: 16px 22px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(243, 213, 141, 0.2), rgba(232, 180, 168, 0.12));
+      border: 1px solid var(--border-gold-strong);
+      color: #fff9ec;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .hidden-blessing.show {
+      display: block;
+      animation: popReveal 0.7s ease forwards;
+    }
+
+    /* ==========================================================================
+       7. SECTION 6: "SENI NEGA BUNCHALAR SEVAMAN?" (6 3D FLIP CARDS)
+       ========================================================================== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 24px;
+    }
+
+    .flip-wrap {
+      height: 340px;
+      perspective: 1150px;
+      cursor: pointer;
+    }
+
+    .flip-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: var(--radius-lg);
+    }
+
+    .flip-wrap.flipped .flip-card {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      background: linear-gradient(160deg, rgba(10, 31, 36, 0.9), rgba(4, 13, 16, 0.96));
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.48);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flip-front {
+      padding: 18px;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+
+    .card-visual-box {
+      width: 100%;
+      flex: 1;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(243, 213, 141, 0.22);
+      background: radial-gradient(circle at 50% 40%, rgba(243, 213, 141, 0.14), rgba(4, 14, 17, 0.95));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .card-visual-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-front-title {
+      font-family: var(--font-serif);
+      font-size: 1.42rem;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .card-tap-hint {
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      opacity: 0.88;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      padding: 28px 24px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(circle at 50% 0%, rgba(243, 213, 141, 0.18), rgba(5, 17, 21, 0.98));
+      border-color: var(--border-gold-strong);
+    }
+
+    .flip-back-quote {
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      line-height: 1.65;
+      color: var(--pearl);
+      margin-bottom: 18px;
+    }
+
+    /* ==========================================================================
+       8. SECTION 7: HILOL MUHRLI MAKTUB (WAX-SEALED LOVE LETTER)
+       ========================================================================== */
+    .letter-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .envelope-wrap {
+      position: relative;
+      width: min(100%, 440px);
+      height: 275px;
+      perspective: 1100px;
+      cursor: pointer;
+      margin-bottom: 24px;
+      transition: transform 0.35s ease;
+    }
+
+    .envelope-wrap:hover { transform: translateY(-4px); }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #0d272e, #061418);
+      border: 1.5px solid rgba(243, 213, 141, 0.52);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.6), inset 0 0 32px rgba(243, 213, 141, 0.08);
+      overflow: hidden;
+    }
+
+    .envelope-body::before,
+    .envelope-body::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      width: 50%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .envelope-body::before {
+      left: 0;
+      background: linear-gradient(to top right, rgba(243, 213, 141, 0.08), transparent 62%);
+      clip-path: polygon(0 0, 100% 52%, 0 100%);
+    }
+    .envelope-body::after {
+      right: 0;
+      background: linear-gradient(to top left, rgba(243, 213, 141, 0.08), transparent 62%);
+      clip-path: polygon(100% 0, 0 52%, 100% 100%);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 56%;
+      background: linear-gradient(180deg, #13353f, #0a2026);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 4;
+      border-top: 1.5px solid rgba(255, 241, 201, 0.56);
+    }
+
+    .envelope-wrap.opened .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 6;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #fff1c9, #d4af37 58%, #8f6822 100%);
+      border: 2px solid #fff7de;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 24px rgba(243, 213, 141, 0.36);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #061316;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      transition: transform 0.55s ease, opacity 0.55s ease, filter 0.55s ease;
+    }
+
+    .envelope-wrap.opened .wax-seal {
+      transform: translate(-50%, -50%) scale(1.45);
+      opacity: 0;
+      filter: blur(6px);
+      pointer-events: none;
+    }
+
+    .envelope-label {
+      position: absolute;
+      bottom: 18px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      z-index: 5;
+    }
+
+    .parchment-letter {
+      width: min(100%, 780px);
+      padding: clamp(28px, 5vw, 54px);
+      display: none;
+      background: linear-gradient(165deg, rgba(249, 245, 236, 0.98), rgba(242, 232, 212, 0.97));
+      color: #132328;
+      border: 2px solid var(--gold-champagne);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.62), 0 0 40px rgba(243, 213, 141, 0.18);
+      position: relative;
+    }
+
+    .parchment-letter.show {
+      display: block;
+      animation: letterSlide 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes letterSlide {
+      0% { opacity: 0; transform: translateY(42px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .parchment-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      color: #092026;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .parchment-body p {
+      font-size: clamp(0.98rem, 2vw, 1.07rem);
+      line-height: 1.9;
+      color: #1f343b;
+      margin-bottom: 16px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .parchment-body p.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .parchment-sign {
+      margin-top: 26px;
+      text-align: right;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-style: italic;
+      font-weight: 600;
+      color: #8a6421;
+    }
+
+    /* ==========================================================================
+       9. SECTION 8: "ORZULARIMIZNI OSMONGA UCHIRAMIZ" (LANTERNS & FIREWORKS)
+       ========================================================================== */
+    .lantern-stage {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      background: linear-gradient(180deg, rgba(3, 9, 10, 0.92) 0%, rgba(8, 26, 32, 0.9) 62%, rgba(16, 44, 52, 0.9) 100%);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.58);
+    }
+
+    #lantern-canvas {
+      width: 100%;
+      height: clamp(420px, 60vh, 560px);
+      display: block;
+      cursor: crosshair;
+      touch-action: manipulation;
+    }
+
+    .lantern-bar {
+      padding: 20px;
+      background: rgba(5, 16, 19, 0.9);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-gold);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .lantern-input {
+      flex: 1 1 240px;
+      max-width: 420px;
+      padding: 13px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(243, 213, 141, 0.36);
+      background: rgba(247, 244, 236, 0.06);
+      color: var(--pearl);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .lantern-input::placeholder { color: rgba(247, 244, 236, 0.45); }
+
+    .lantern-input:focus {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 18px rgba(243, 213, 141, 0.22);
+    }
+
+    /* ==========================================================================
+       10. GRACEFUL FOOTER
+       ========================================================================== */
+    footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 52px 20px 64px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .footer-dua {
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 3vw, 1.75rem);
+      font-style: italic;
+      color: var(--gold-light);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .footer-stamp {
+      font-size: 0.86rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--pearl-muted);
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 72px 16px; }
+      .audio-pill { top: 12px; right: 12px; padding: 7px 12px; font-size: 0.76rem; }
+      .flip-wrap { height: 315px; }
+      .countdown-grid { gap: 8px; }
+      .cd-box { padding: 14px 4px 12px; border-radius: 14px; }
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <!-- Golden Scroll Progress Line -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- Ultra-High-Format Full-Screen Cosmic Starfield Canvas -->
+  <canvas id="cosmosCanvas"></canvas>
+
+  <!-- Global Celebration Burst Overlay -->
+  <canvas id="global-fx"></canvas>
+
+  <!-- Floating Audio Mute/Unmute Button -->
+  <button class="audio-pill" id="audio-toggle" type="button" aria-label="Musiqani yoqish yoki o‘chirish">
+    <div class="eq-bars" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <span id="audio-label">Musiqa: O‘chiq</span>
+  </button>
+
+  <!-- ========================================================================
+       SECTION 1: ARABESQUE GATE + COUNTDOWN TIMER LOCK SCREEN
+       ======================================================================== -->
+  <div id="gateway" role="dialog" aria-modal="true" aria-label="Kirish sahnasi">
+    <div class="curtain left"></div>
+    <div class="curtain right"></div>
+
+    <div class="gateway-center">
+      <div class="gateway-kicker" id="gate-kicker">29-NOYABR • MAXSUS SOVG‘A</div>
+      <h1 class="gateway-title gold-gradient" id="gate-title">
+        Zahroyim, 29-noyabr — seni menga tuhfa qilgan kun...
+      </h1>
+      <p class="gateway-prompt" id="gate-prompt">
+        Yuragimdan chiqqan sovg‘ani ochish uchun doirani bosib tur
+      </p>
+
+      <!-- LIVE COUNTDOWN PANEL (Shown before 29-Nov 00:00:00 +05:00) -->
+      <div class="countdown-panel" id="countdown-panel">
+        <div class="countdown-grid" aria-live="polite">
+          <div class="cd-box">
+            <span class="cd-num" id="cd-days">00</span>
+            <span class="cd-label">Kun</span>
+          </div>
+          <div class="cd-box">
+            <span class="cd-num" id="cd-hours">00</span>
+            <span class="cd-label">Soat</span>
+          </div>
+          <div class="cd-box">
+            <span class="cd-num" id="cd-mins">00</span>
+            <span class="cd-label">Daqiqa</span>
+          </div>
+          <div class="cd-box">
+            <span class="cd-num" id="cd-secs">00</span>
+            <span class="cd-label">Soniya</span>
+          </div>
+        </div>
+        <div class="countdown-note">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Soat 00:00 bo‘lishi bilan sovg‘ang avtomatik ochiladi, sevgilim ✦</span>
+        </div>
+      </div>
+
+      <!-- UNLOCK MEDALLION PANEL (Shown on/after 29-Nov 00:00:00 +05:00) -->
+      <div class="unlock-panel" id="unlock-panel">
+        <div class="hold-medallion-wrap" id="hold-zone">
+          <svg class="hold-svg" viewBox="0 0 164 164">
+            <defs>
+              <linearGradient id="gateGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e8b4a8" />
+                <stop offset="50%" stop-color="#fff1c9" />
+                <stop offset="100%" stop-color="#d4af37" />
+              </linearGradient>
+            </defs>
+            <circle class="hold-track" cx="82" cy="82" r="74"></circle>
+            <circle class="hold-fill" id="hold-fill" cx="82" cy="82" r="74"></circle>
+          </svg>
+
+          <button class="medallion-btn" id="medallion-btn" type="button" aria-label="Ochish uchun bosib tur">
+            <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M25.5 7.5A13.5 13.5 0 1 0 33.5 29.8A10.8 10.8 0 1 1 25.5 7.5Z" fill="#fff1c9" />
+              <path d="M29 12L30.2 15.2L33.4 16.4L30.2 17.6L29 20.8L27.8 17.6L24.6 16.4L27.8 15.2L29 12Z" fill="#f7f4ec" />
+            </svg>
+            <span class="medallion-date">29.11</span>
+            <span style="font-size:0.68rem; letter-spacing:0.1em; opacity:0.85;">BOSIB TUR</span>
+          </button>
+        </div>
+
+        <div class="quick-open" id="quick-open">Yoki ochish uchun shu yerga bos →</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN WEBSITE
+       ======================================================================== -->
+  <main>
+
+    <!-- SECTION 2: 3D INTERACTIVE PARTICLE MORPHING HERO -->
+    <section id="hero">
+      <div class="hero-canvas-stage" id="hero-canvas-stage">
+        <canvas id="hero-particle-canvas"></canvas>
+      </div>
+
+      <div class="morph-bar" role="group" aria-label="Zarracha shakllari">
+        <button class="morph-btn active" data-shape="name" id="morph-name-label" type="button">ZAHRO</button>
+        <button class="morph-btn" data-shape="date" type="button">29.11</button>
+        <button class="morph-btn" data-shape="hilol" type="button">HILOL</button>
+        <button class="morph-btn" data-shape="yurak" type="button">YURAK</button>
+      </div>
+
+      <h2 class="hero-heading gold-gradient" id="hero-heading">Tug‘ilgan kuning bilan, Zahroyim</h2>
+      <p class="hero-sub" id="hero-sub">
+        Hayotimga kirib kelib, har bir kunimni nurga to‘ldirgan sevgilim — bugun sening kuning.
+      </p>
+
+      <a href="#noor-section" class="scroll-cue">
+        <div class="scroll-pill"><span></span></div>
+        <span>Pastga tush, malikam</span>
+      </a>
+    </section>
+
+    <!-- SECTION 3: "SENING ISMINGDAGI NUR" -->
+    <section id="noor-section" class="reveal">
+      <div class="section-header">
+        <div class="section-eyebrow">✦ Qalbim nuri</div>
+        <h2 class="section-title gold-gradient">Sening ismingdagi nur</h2>
+      </div>
+
+      <div class="ornate-card noor-showcase">
+        <svg class="corner-filigree tl" viewBox="0 0 40 40" fill="none"><path d="M2 38V14C2 7.4 7.4 2 14 2H38" stroke="#f3d58d" stroke-width="1.2"/><circle cx="10" cy="10" r="2.2" fill="#fff1c9"/></svg>
+        <svg class="corner-filigree tr" viewBox="0 0 40 40" fill="none"><path d="M2 38V14C2 7.4 7.4 2 14 2H38" stroke="#f3d58d" stroke-width="1.2"/><circle cx="10" cy="10" r="2.2" fill="#fff1c9"/></svg>
+        <svg class="corner-filigree bl" viewBox="0 0 40 40" fill="none"><path d="M2 38V14C2 7.4 7.4 2 14 2H38" stroke="#f3d58d" stroke-width="1.2"/><circle cx="10" cy="10" r="2.2" fill="#fff1c9"/></svg>
+        <svg class="corner-filigree br" viewBox="0 0 40 40" fill="none"><path d="M2 38V14C2 7.4 7.4 2 14 2H38" stroke="#f3d58d" stroke-width="1.2"/><circle cx="10" cy="10" r="2.2" fill="#fff1c9"/></svg>
+
+        <div class="emblem-stage" id="emblem-stage">
+          <div class="emblem-3d" id="emblem-3d">
+            <div class="emblem-halo"></div>
+            <div class="emblem-ring"></div>
+            <svg viewBox="0 0 220 220" width="220" height="220" style="position:absolute; opacity:0.34;">
+              <path d="M138 38A76 76 0 1 0 176 168A62 62 0 1 1 138 38Z" fill="#f3d58d" />
+            </svg>
+            <div class="emblem-name gold-gradient" id="emblem-name">ZAHRO</div>
+          </div>
+        </div>
+
+        <div class="noor-text">
+          <h3>“Zahro” — mening dunyomni yoritgan nur</h3>
+          <p>
+            <strong>Zahro</strong> ismi — nurli, porloq, yorqin yulduz degani. Sening isming o‘zingga shunchalik moski, go‘yo bu ism aynan sening ibo-hayong, mayin ovozing va beg‘ubor qalbing uchun yaratilgandek. Sen hayotimga kirib kelganingdan beri mening butun olamim yorishib ketdi, sevgilim.
+          </p>
+          <div class="virtue-pills">
+            <span class="virtue-pill">✦ Ibo va hayoying</span>
+            <span class="virtue-pill">✦ Qalbim nuri</span>
+            <span class="virtue-pill">✦ Mening baxtim</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE 3-TIER PEARL & GOLD BIRTHDAY CAKE -->
+    <section id="cake-section" class="reveal">
+      <div class="section-header">
+        <div class="section-eyebrow">✦ Bayram tilagi</div>
+        <h2 class="section-title gold-gradient">Niyat qil, sevgilim</h2>
+        <p class="section-desc">
+          Shamlarni mikrofonga puflab o‘chir (yoki olovlar ustiga bos). Sening har bir ezgu niyating amalga oshishi uchun men har doim duo qilaman.
+        </p>
+      </div>
+
+      <div class="ornate-card cake-card">
+        <div class="cake-stage">
+          <div class="cake-ambient-glow" id="cake-glow"></div>
+
+          <svg class="cake-svg" viewBox="0 0 340 310" fill="none" xmlns="http://www.w3.org/2000/svg" id="cake-svg">
+            <defs>
+              <linearGradient id="pearlTier" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#e9e2d4" />
+                <stop offset="48%" stop-color="#fdfbf7" />
+                <stop offset="100%" stop-color="#ded4c2" />
+              </linearGradient>
+              <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#b88c3b" />
+                <stop offset="50%" stop-color="#fff1c9" />
+                <stop offset="100%" stop-color="#d4af37" />
+              </linearGradient>
+              <radialGradient id="flameGrad" cx="50%" cy="75%" r="60%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="40%" stop-color="#ffe799" />
+                <stop offset="80%" stop-color="#ff9d2e" />
+                <stop offset="100%" stop-color="#ff6600" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <g id="svg-candles-group"></g>
+
+            <!-- Top Tier -->
+            <rect x="108" y="96" width="124" height="46" rx="12" fill="url(#pearlTier)" stroke="#f3d58d" stroke-width="1.5"/>
+            <path d="M108 108 Q128 118 148 108 T188 108 T232 108" stroke="url(#goldTrim)" stroke-width="2.5" fill="none"/>
+
+            <!-- Middle Tier -->
+            <rect x="76" y="142" width="188" height="58" rx="14" fill="url(#pearlTier)" stroke="#f3d58d" stroke-width="1.5"/>
+            <path d="M76 156 Q102 168 128 156 T180 156 T232 156 T264 156" stroke="url(#goldTrim)" stroke-width="2.2" fill="none"/>
+            <circle cx="170" cy="176" r="6" fill="none" stroke="#d4af37" stroke-width="1.4"/>
+
+            <!-- Bottom Tier -->
+            <rect x="44" y="200" width="252" height="68" rx="16" fill="url(#pearlTier)" stroke="#f3d58d" stroke-width="1.6"/>
+            <rect x="44" y="256" width="252" height="10" rx="5" fill="url(#goldTrim)" opacity="0.88"/>
+            <text x="170" y="238" text-anchor="middle" fill="#8a6421" font-family="Cormorant Garamond, serif" font-size="18" font-weight="700" letter-spacing="4">ZAHRO • 29.11</text>
+
+            <!-- Golden Pedestal Plate -->
+            <ellipse cx="170" cy="274" rx="146" ry="12" fill="url(#goldTrim)" />
+            <ellipse cx="170" cy="272" rx="134" ry="7" fill="#fdfbf7" opacity="0.35" />
+          </svg>
+        </div>
+
+        <div class="cake-actions">
+          <button class="btn-gold solid" id="mic-btn" type="button">🎙️ Mikrofon bilan puflash</button>
+          <button class="btn-gold" id="blow-all-btn" type="button">💨 Barchasini puflash</button>
+          <button class="btn-gold" id="relight-btn" type="button">✨ Shamlarni qayta yoqish</button>
+        </div>
+
+        <div class="breath-meter" id="breath-meter">
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--gold-light);">
+            <span>Puflash kuchi</span>
+            <span id="breath-pct">0%</span>
+          </div>
+          <div class="breath-track">
+            <div class="breath-fill" id="breath-fill"></div>
+          </div>
+        </div>
+
+        <div class="cake-hint" id="cake-hint">
+          Shamlarni o‘chirish uchun mikrofonga pufla yoki har bir olov ustiga bos, sevgilim.
+        </div>
+
+        <div class="dua-banner" id="dua-banner">
+          ✨ Alloh seni doim o‘z panohida asrasin, Zahroyim. Tabassuming hech qachon so‘nmasin, barcha ezgu orzularimizga birga yetaylik! ✨
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: "SENGA ATALGAN YETTI YULDUZ" -->
+    <section id="constellation-section" class="reveal">
+      <div class="section-header">
+        <div class="section-eyebrow">✦ Yuragimdan duolar</div>
+        <h2 class="section-title gold-gradient">Senga atalgan yetti yulduz</h2>
+        <p class="section-desc">
+          Hilol shaklida tizilgan bu yetti yulduzning har biriga men senga atalgan eng samimiy tilagim va duoimni yashirdim. Birma-bir bosib och, Zahroyim.
+        </p>
+      </div>
+
+      <div class="constellation-wrap">
+        <div class="constellation-canvas-box">
+          <div class="constellation-counter" id="dua-counter">★ 7 tadan 0 tasi ochildi</div>
+          <canvas id="constellation-canvas"></canvas>
+        </div>
+
+        <div class="ornate-card dua-display-card">
+          <h3 class="dua-card-title" id="dua-title">Birinchi yulduzni bos, sevgilim</h3>
+          <p class="dua-card-text" id="dua-text">
+            Yuqoridagi porlab turgan yulduzlardan birini tanla — har biri mayin ohang bilan mening senga aytmoqchi bo‘lgan so‘zlarimni ochadi.
+          </p>
+          <div class="hidden-blessing" id="hidden-blessing">
+            🌙 Barcha yetti yulduz yondi! Men seni Alloh roziligi uchun sevaman, Zahroyim. Kelajagimiz hamisha nurli va birga bo‘lsin!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: "SENI NEGA BUNCHALAR SEVAMAN?" (6 3D FLIP CARDS) -->
+    <section id="cards-section" class="reveal">
+      <div class="section-header">
+        <div class="section-eyebrow">✦ Qalbim e’tirofi</div>
+        <h2 class="section-title gold-gradient">Seni nega bunchalar sevaman?</h2>
+        <p class="section-desc">
+          Har bir kartochka ortida sening eng go‘zal fazilatingga atalgan yurak so‘zlarim bor. Ochish uchun ustiga bos, malikam.
+        </p>
+      </div>
+
+      <div class="cards-grid" id="cards-grid"></div>
+    </section>
+
+    <!-- SECTION 7: HILOL MUHRLI MAKTUB -->
+    <section id="letter-section" class="reveal">
+      <div class="section-header">
+        <div class="section-eyebrow">✦ Hilol muhrli maktub</div>
+        <h2 class="section-title gold-gradient">Senga atalgan maktubim</h2>
+        <p class="section-desc">
+          Oltin hilol muhrini bos va yuragimdan faqat sening uchun yozilgan satrlarni o‘qi, Zahroyim.
+        </p>
+      </div>
+
+      <div class="letter-stage">
+        <div class="envelope-wrap" id="envelope-wrap" role="button" tabindex="0" aria-label="Maktubni ochish">
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">
+            <svg width="20" height="20" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M25.5 7.5A13.5 13.5 0 1 0 33.5 29.8A10.8 10.8 0 1 1 25.5 7.5Z" fill="#061316" />
+            </svg>
+            <span style="font-size:0.95rem; letter-spacing:0.06em;">29.11</span>
+          </div>
+          <div class="envelope-body">
+            <div class="envelope-label">Muhrni bosib och, sevgilim</div>
+          </div>
+        </div>
+
+        <article class="parchment-letter" id="parchment-letter">
+          <h3 class="parchment-title" id="letter-heading"></h3>
+          <div class="parchment-body" id="letter-paragraphs"></div>
+          <div class="parchment-sign" id="letter-sign"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 8: "ORZULARIMIZNI OSMONGA UCHIRAMIZ" (LANTERNS & FIREWORKS) -->
+    <section id="lantern-section" class="reveal">
+      <div class="section-header">
+        <div class="section-eyebrow">✦ Tungi osmonimiz</div>
+        <h2 class="section-title gold-gradient">Orzularimizni osmonga uchiramiz</h2>
+        <p class="section-desc">
+          Yuragingdagi niyat yoki duoingni yozib nurli chiroq uchir, yoki osmonning istalgan joyiga bosib bayram mushakbozligini tomosha qil.
+        </p>
+      </div>
+
+      <div class="lantern-stage">
+        <canvas id="lantern-canvas"></canvas>
+        <div class="lantern-bar">
+          <input
+            type="text"
+            class="lantern-input"
+            id="lantern-input"
+            maxlength="48"
+            placeholder="Niyating yoki duoingni yoz, sevgilim..."
+          />
+          <button class="btn-gold solid" id="launch-lantern-btn" type="button">🏮 Chiroq uchirish</button>
+          <button class="btn-gold" id="launch-firework-btn" type="button">🎆 Mushakbozlik</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CLOSING FOOTER -->
+  <footer>
+    <div class="arabesque-divider">
+      <span></span>
+      <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M25.5 7.5A13.5 13.5 0 1 0 33.5 29.8A10.8 10.8 0 1 1 25.5 7.5Z" fill="#f3d58d" />
+      </svg>
+      <span></span>
+    </div>
+    <p class="footer-dua" id="footer-dua">
+      Har bir kuning nurga, qalbing xotirjamlikka to‘lsin. Seni chin yurakdan sevaman, Zahroyim!
+    </p>
+    <div class="footer-stamp" id="footer-stamp">Faqat sening uchun, Zahroyim • 29-noyabr</div>
+  </footer>
+
+  <script>
+    "use strict";
+
+    /* ==========================================================================
+       SITE CONFIGURATION — VS CODE'DA OSON TAHRIRLASH UCHUN
+       ========================================================================== */
+    const SITE_CONFIG = {
+      recipientName: "Zahro",
+      senderName: "Karimboy",
+      birthdayDate: "29-noyabr",
+
+      // TAYMER SOZLAMALARI (O'zbekiston vaqti +05:00)
+      // false qilsangiz taymer o'chadi va sayt darhol ochiladigan bo'ladi
+      enableCountdownLock: true,
+      unlockDate: "2026-11-29T00:00:00+05:00",
+
+      heroHeading: "Tug‘ilgan kuning bilan, Zahroyim",
+      heroSubtitle: "Hayotimga kirib kelib, har bir kunimni nurga to‘ldirgan sevgilim — bugun sening kuning.",
+      letterTitle: "Qalbim nuri, Zahroyimga",
+      letterParagraphs: [
+        "Assalomu alaykum, mening aziz Zahroyim! Bugun 29-noyabr — men uchun yilning eng go‘zal va eng qadrli kuni. Chunki aynan shu kuni Alloh seni bu dunyoga keltirdi va taqdir yo‘llarimizni birlashtirdi.",
+        "Sen bilan tanishgan kunimdan beri hayotimning ma’nosi o‘zgardi. Sening ibo-hayong, hijobingdagi pokiza go‘zallik, sokin ovozing va beg‘ubor tabassuming har safar yuragimni iliqlikka to‘ldiradi. Men seni shunchaki yaxshi ko‘rmayman — men seni borligingcha ardoqlayman va Allohdan seni menga nasib etgani uchun har kuni shukr qilaman.",
+        "Tug‘ilgan kuning muborak bo‘lsin, malikam! Yangi yoshing senga faqat quvonch, mustahkam sog‘lik, qalb xotirjamligi va cheksiz baraka olib kelsin. Har doim yoningda bo‘lishni, seni asrab-avaylashni va barcha ezgu orzularimizga birga yetishni niyat qilaman.",
+        "Qalbingda asrab yurgan har bir niyating ijobat bo‘lsin. Yuzingdan hech qachon tabassum arimasin, chunki sening baxting — mening eng katta baxtim, sevgilim."
+      ],
+      duaStars: [
+        {
+          title: "Allohga shukronam",
+          text: "Seni menga uchratgani va hayotimni sening nuring bilan bezagani uchun Allohga har kuni cheksiz shukr qilaman, Zahroyim."
+        },
+        {
+          title: "Qalbing xotirjamligi",
+          text: "Yuraging hech qachon g‘am ko‘rmasin, sevgilim. Alloh senga hamisha sokinlik, baxt va go‘zal sabr ato etsin."
+        },
+        {
+          title: "Hijobing va hayoying",
+          text: "Sening ibo-hayong va hijobingdagi nafislik meni har safar hayratga soladi. Pokiza qalbing hech qachon o‘zgarmasin."
+        },
+        {
+          title: "Doim yoningdaman",
+          text: "Hayotning har qanday kunida — quvonchda ham, sinovda ham senga suyanchiq bo‘lib, qo‘lingdan tutib yurishga va’da beraman."
+        },
+        {
+          title: "Sog‘lik va baraka",
+          text: "Alloh umringni uzoq, taningni sog‘, yo‘lingni esa hamisha ravon va barakali qilsin, malikam."
+        },
+        {
+          title: "Birgalikdagi kelajagimiz",
+          text: "Eng katta duoyim — Alloh bizni halol va baxtli kelajakda birlashtirsin, ikki dunyo saodatini birga ko‘raylik."
+        },
+        {
+          title: "Abadiy muhabbatim",
+          text: "Bugun ham, ertaga ham, umrimning oxirigacha seni chin yurakdan sevib, qadrlab yashayman, Zahroyim."
+        }
+      ],
+      memoryCards: [
+        {
+          title: "Ibo va go‘zal hayoying",
+          icon: "crescent",
+          imageUrl: "",
+          message: "Sening nafis ibo-hayong va vazminliging — meni senga bog‘lagan eng go‘zal va eng qadrli fazilating, sevgilim."
+        },
+        {
+          title: "Yuragimni erituvchi tabassuming",
+          icon: "rose",
+          imageUrl: "",
+          message: "Birgina samimiy tabassuming bilan eng og‘ir kunimni ham yoritib, charchog‘imni bir zumda unutdirasan."
+        },
+        {
+          title: "Toza va mehribon qalbing",
+          icon: "pearl",
+          imageUrl: "",
+          message: "Bunchalik beg‘ubor, mehrli va pokiza yurakni uchratish — mening hayotimdagi eng katta omadim, Zahroyim."
+        },
+        {
+          title: "Yoningdagi sokinlik",
+          icon: "lantern",
+          imageUrl: "",
+          message: "Sen bilan gaplashganimda butun dunyo shovqini tinib, qalbimda faqat xotirjamlik va iliqlik qoladi."
+        },
+        {
+          title: "Har bir so‘zingdagi mehr",
+          icon: "star",
+          imageUrl: "",
+          message: "Mayin ovozing va menga aytgan har bir iliq so‘zing yuragimda eng chiroyli xotira bo‘lib saqlanadi."
+        },
+        {
+          title: "Mening eng katta baxtim",
+          icon: "rub",
+          imageUrl: "",
+          message: "Sening borliging, menga ishonishing va hayotimda ekaning — Alloh menga bergan eng ulug‘ ne’mat, malikam."
+        }
+      ],
+      initialLanternWishes: [
+        "Zahroyim doim baxtli bo‘lsin",
+        "Alloh bizni birga qilsin",
+        "29-noyabr muborak, sevgilim",
+        "Qalbim nuri, Zahroyim"
+      ]
+    };
+
+    /* ==========================================================================
+       WEB AUDIO API — SERENE HARP / MUSIC-BOX SYNTHESIZER
+       ========================================================================== */
+    class NoorAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.isPlaying = false;
+        this.timer = null;
+        this.step = 0;
+        this.melody = [
+          { f: 261.63, d: 0.5 }, { f: 261.63, d: 0.4 }, { f: 293.66, d: 0.8 }, { f: 261.63, d: 0.8 },
+          { f: 349.23, d: 0.8 }, { f: 329.63, d: 1.3 },
+          { f: 261.63, d: 0.5 }, { f: 261.63, d: 0.4 }, { f: 293.66, d: 0.8 }, { f: 261.63, d: 0.8 },
+          { f: 392.00, d: 0.8 }, { f: 349.23, d: 1.3 },
+          { f: 261.63, d: 0.5 }, { f: 261.63, d: 0.4 }, { f: 523.25, d: 0.8 }, { f: 440.00, d: 0.8 },
+          { f: 349.23, d: 0.8 }, { f: 329.63, d: 0.8 }, { f: 293.66, d: 1.2 },
+          { f: 466.16, d: 0.5 }, { f: 466.16, d: 0.4 }, { f: 440.00, d: 0.8 }, { f: 349.23, d: 0.8 },
+          { f: 392.00, d: 0.8 }, { f: 349.23, d: 1.5 }
+        ];
+        this.harpScale = [392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00];
+      }
+
+      init() {
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === "suspended") {
+            this.ctx.resume();
+          }
+        } catch (err) {
+          console.warn("Audio initialization skipped:", err);
+        }
+      }
+
+      playHarpNote(freq, duration = 1.4, volume = 0.055) {
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc1 = this.ctx.createOscillator();
+          const osc2 = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const shimmerGain = this.ctx.createGain();
+
+          osc1.type = "sine";
+          osc1.frequency.setValueAtTime(freq, now);
+          osc2.type = "triangle";
+          osc2.frequency.setValueAtTime(freq * 2, now);
+
+          shimmerGain.gain.setValueAtTime(0.16, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(volume, now + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc1.connect(gain);
+          osc2.connect(shimmerGain);
+          shimmerGain.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + duration + 0.05);
+          osc2.stop(now + duration + 0.05);
+        } catch (err) {
+          // Audio playback may be blocked until user gesture
+        }
+      }
+
+      playChord(notes = [261.63, 329.63, 392.0, 523.25, 659.25]) {
+        notes.forEach((n, i) => {
+          setTimeout(() => this.playHarpNote(n, 1.9, 0.055), i * 80);
+        });
+      }
+
+      playStarNote(idx) {
+        this.playHarpNote(this.harpScale[idx % this.harpScale.length], 1.65, 0.075);
+      }
+
+      start() {
+        this.init();
+        if (this.isPlaying) return;
+        this.isPlaying = true;
+        this.syncUI();
+        this.loop();
+      }
+
+      loop() {
+        if (!this.isPlaying) return;
+        const n = this.melody[this.step % this.melody.length];
+        this.playHarpNote(n.f, n.d * 1.6, 0.045);
+        this.step++;
+        this.timer = setTimeout(() => this.loop(), n.d * 720);
+      }
+
+      stop() {
+        this.isPlaying = false;
+        if (this.timer) clearTimeout(this.timer);
+        this.syncUI();
+      }
+
+      toggle() {
+        if (this.isPlaying) this.stop();
+        else this.start();
+      }
+
+      syncUI() {
+        const btn = document.getElementById("audio-toggle");
+        const lbl = document.getElementById("audio-label");
+        if (!btn || !lbl) return;
+        btn.classList.toggle("playing", this.isPlaying);
+        lbl.textContent = this.isPlaying ? "Musiqa: Yoqiq" : "Musiqa: O‘chiq";
+      }
+    }
+
+    const sound = new NoorAudioEngine();
+
+    /* ==========================================================================
+       HYDRATE CONFIG TEXT
+       ========================================================================== */
+    function hydrateConfig() {
+      document.title = `${SITE_CONFIG.recipientName}yim • ${SITE_CONFIG.birthdayDate} — Tug‘ilgan Kuning Bilan`;
+      document.getElementById("morph-name-label").textContent = SITE_CONFIG.recipientName.toUpperCase();
+      document.getElementById("hero-heading").textContent = SITE_CONFIG.heroHeading;
+      document.getElementById("hero-sub").textContent = `“${SITE_CONFIG.heroSubtitle}”`;
+      document.getElementById("emblem-name").textContent = SITE_CONFIG.recipientName.toUpperCase();
+      document.getElementById("letter-heading").textContent = SITE_CONFIG.letterTitle;
+      document.getElementById("letter-sign").textContent = `Seni chin yurakdan sevuvchi, ${SITE_CONFIG.senderName}`;
+      document.getElementById("footer-stamp").textContent = `Faqat sening uchun, ${SITE_CONFIG.recipientName}yim • ${SITE_CONFIG.birthdayDate}`;
+
+      const bodyEl = document.getElementById("letter-paragraphs");
+      bodyEl.innerHTML = "";
+      SITE_CONFIG.letterParagraphs.forEach((text) => {
+        const p = document.createElement("p");
+        p.textContent = text;
+        bodyEl.appendChild(p);
+      });
+    }
+
+    /* ==========================================================================
+       ULTRA-HIGH-FORMAT CINEMATIC COSMOS ENGINE (#cosmosCanvas)
+       ========================================================================== */
+    const cosmosCanvas = document.getElementById("cosmosCanvas");
+    const cCtx = cosmosCanvas.getContext("2d");
+    const fxCanvas = document.getElementById("global-fx");
+    const fxCtx = fxCanvas.getContext("2d");
+
+    let cw = Math.max(1, window.innerWidth);
+    let ch = Math.max(1, window.innerHeight);
+
+    const pointer = {
+      x: cw * 0.5,
+      y: ch * 0.5,
+      tx: 0,
+      ty: 0,
+      px: 0,
+      py: 0,
+      active: false
+    };
+    let scrollYVal = 0;
+    let smoothScrollY = 0;
+
+    let nebulaClouds = [];
+    let deepStars = [];
+    let heroStars = [];
+    let meteors = [];
+    let meteorSparks = [];
+    let cursorDust = [];
+    let dustMotes = [];
+    let fxParticles = [];
+
+    function initCosmosScene() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = Math.max(1, window.innerWidth);
+      ch = Math.max(1, window.innerHeight);
+
+      [cosmosCanvas, fxCanvas].forEach((c) => {
+        c.width = cw * dpr;
+        c.height = ch * dpr;
+        const ctx = c.getContext("2d");
+        if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      });
+
+      nebulaClouds = [
+        { x: cw * 0.18, y: ch * 0.22, r: Math.max(cw, ch) * 0.45, color: "rgba(14, 66, 74, 0.22)", phase: 0, speed: 0.004 },
+        { x: cw * 0.82, y: ch * 0.28, r: Math.max(cw, ch) * 0.42, color: "rgba(24, 34, 68, 0.20)", phase: 1.8, speed: 0.0035 },
+        { x: cw * 0.52, y: ch * 0.65, r: Math.max(cw, ch) * 0.48, color: "rgba(10, 52, 58, 0.20)", phase: 3.1, speed: 0.003 },
+        { x: cw * 0.35, y: ch * 0.42, r: Math.max(cw, ch) * 0.32, color: "rgba(243, 213, 141, 0.055)", phase: 4.5, speed: 0.005 },
+        { x: cw * 0.72, y: ch * 0.78, r: Math.max(cw, ch) * 0.30, color: "rgba(232, 180, 168, 0.048)", phase: 2.4, speed: 0.0045 }
+      ];
+
+      const starColors = ["#fffdf8", "#fff1c9", "#f3d58d", "#d2f0f2", "#f5d4cc"];
+      deepStars = [];
+      const totalStars = cw < 768 ? 320 : 460;
+      for (let i = 0; i < totalStars; i++) {
+        const layer = i < totalStars * 0.52 ? 0 : i < totalStars * 0.84 ? 1 : 2;
+        deepStars.push({
+          x: Math.random() * cw,
+          y: Math.random() * ch,
+          layer,
+          depth: layer === 0 ? 0.22 : layer === 1 ? 0.55 : 1.0,
+          r: layer === 0 ? Math.random() * 0.75 + 0.25 : layer === 1 ? Math.random() * 1.15 + 0.5 : Math.random() * 1.55 + 0.85,
+          baseAlpha: layer === 0 ? 0.28 + Math.random() * 0.35 : layer === 1 ? 0.45 + Math.random() * 0.4 : 0.68 + Math.random() * 0.32,
+          phase: Math.random() * Math.PI * 2,
+          twinkleSpeed: 0.012 + Math.random() * 0.028,
+          driftY: (layer + 1) * 0.022,
+          color: starColors[Math.floor(Math.random() * starColors.length)]
+        });
+      }
+
+      const heroPalette = [
+        { core: "#ffffff", glow: "rgba(255, 241, 201, 0.75)" },
+        { core: "#fff7e0", glow: "rgba(243, 213, 141, 0.72)" },
+        { core: "#ecffff", glow: "rgba(182, 238, 242, 0.65)" },
+        { core: "#fff2ee", glow: "rgba(232, 180, 168, 0.65)" }
+      ];
+      const heroCount = cw < 768 ? 24 : 38;
+      heroStars = Array.from({ length: heroCount }, () => {
+        const pal = heroPalette[Math.floor(Math.random() * heroPalette.length)];
+        return {
+          x: Math.random() * cw,
+          y: Math.random() * ch,
+          depth: 0.45 + Math.random() * 0.65,
+          size: 1.8 + Math.random() * 2.1,
+          spikeLen: 10 + Math.random() * 16,
+          sixPoint: Math.random() > 0.62,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.018 + Math.random() * 0.026,
+          core: pal.core,
+          glow: pal.glow
+        };
+      });
+
+      const moteCount = cw < 768 ? 28 : 48;
+      dustMotes = Array.from({ length: moteCount }, () => ({
+        x: Math.random() * cw,
+        y: Math.random() * ch,
+        r: 1.8 + Math.random() * 3.8,
+        vy: 0.14 + Math.random() * 0.28,
+        phase: Math.random() * Math.PI * 2,
+        sway: 0.25 + Math.random() * 0.45,
+        alpha: 0.08 + Math.random() * 0.18
+      }));
+    }
+
+    function spawnMeteor(isDouble = false) {
+      const startX = Math.random() * cw * 0.85 + cw * 0.08;
+      const startY = Math.random() * ch * 0.34;
+      const angle = (Math.PI / 180) * (20 + Math.random() * 22);
+      const speed = 11 + Math.random() * 7;
+      meteors.push({
+        x: startX,
+        y: startY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        len: 90 + Math.random() * 110,
+        life: 1,
+        decay: 0.015 + Math.random() * 0.012,
+        width: 1.6 + Math.random() * 1.2
+      });
+      if (isDouble) {
+        setTimeout(() => {
+          meteors.push({
+            x: startX + 35 + Math.random() * 45,
+            y: startY - 18 + Math.random() * 30,
+            vx: Math.cos(angle) * (speed * 0.92),
+            vy: Math.sin(angle) * (speed * 0.92),
+            len: 75 + Math.random() * 80,
+            life: 1,
+            decay: 0.018,
+            width: 1.3
+          });
+        }, 160);
+      }
+    }
+
+    function spawnGoldBurst(x, y, count = 88) {
+      const palette = ["#fff1c9", "#f3d58d", "#f7f4ec", "#e8b4a8"];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.6 + Math.random() * 6.8;
+        fxParticles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.1,
+          size: Math.random() * 2.6 + 1,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          life: 1,
+          decay: 0.012 + Math.random() * 0.014
+        });
+      }
+    }
+
+    function drawDiffractionStar(x, y, size, spikeLen, sixPoint, alpha, core, glow) {
+      cCtx.save();
+      cCtx.translate(x, y);
+      cCtx.globalAlpha = alpha;
+
+      const halo = cCtx.createRadialGradient(0, 0, 0, 0, 0, spikeLen * 0.85);
+      halo.addColorStop(0, glow);
+      halo.addColorStop(0.45, "rgba(243, 213, 141, 0.14)");
+      halo.addColorStop(1, "rgba(243, 213, 141, 0)");
+      cCtx.fillStyle = halo;
+      cCtx.beginPath();
+      cCtx.arc(0, 0, spikeLen * 0.85, 0, Math.PI * 2);
+      cCtx.fill();
+
+      const angles = sixPoint ? [0, Math.PI / 3, (2 * Math.PI) / 3] : [0, Math.PI / 2];
+      for (let i = 0; i < angles.length; i++) {
+        const a = angles[i];
+        const len = i === 0 ? spikeLen : spikeLen * 0.86;
+        const grad = cCtx.createLinearGradient(
+          -Math.cos(a) * len, -Math.sin(a) * len,
+          Math.cos(a) * len, Math.sin(a) * len
+        );
+        grad.addColorStop(0, "rgba(255,255,255,0)");
+        grad.addColorStop(0.5, core);
+        grad.addColorStop(1, "rgba(255,255,255,0)");
+        cCtx.strokeStyle = grad;
+        cCtx.lineWidth = 1.15;
+        cCtx.beginPath();
+        cCtx.moveTo(-Math.cos(a) * len, -Math.sin(a) * len);
+        cCtx.lineTo(Math.cos(a) * len, Math.sin(a) * len);
+        cCtx.stroke();
+      }
+
+      cCtx.fillStyle = core;
+      cCtx.beginPath();
+      cCtx.arc(0, 0, size, 0, Math.PI * 2);
+      cCtx.fill();
+      cCtx.restore();
+    }
+
+    function animateCosmos() {
+      if (!cCtx || !fxCtx) return;
+
+      pointer.px += (pointer.tx - pointer.px) * 0.055;
+      pointer.py += (pointer.ty - pointer.py) * 0.055;
+      smoothScrollY += (scrollYVal - smoothScrollY) * 0.07;
+
+      const bgGrad = cCtx.createLinearGradient(0, 0, 0, ch);
+      bgGrad.addColorStop(0, "#03090a");
+      bgGrad.addColorStop(0.48, "#061316");
+      bgGrad.addColorStop(1, "#030b0d");
+      cCtx.fillStyle = bgGrad;
+      cCtx.fillRect(0, 0, cw, ch);
+
+      for (const n of nebulaClouds) {
+        n.phase += n.speed;
+        const nx = n.x + Math.sin(n.phase) * 42 - pointer.px * 18;
+        const ny = n.y + Math.cos(n.phase * 0.8) * 28 - pointer.py * 14;
+        const g = cCtx.createRadialGradient(nx, ny, 0, nx, ny, n.r);
+        g.addColorStop(0, n.color);
+        g.addColorStop(1, "rgba(3, 9, 10, 0)");
+        cCtx.fillStyle = g;
+        cCtx.beginPath();
+        cCtx.arc(nx, ny, n.r, 0, Math.PI * 2);
+        cCtx.fill();
+      }
+
+      const nearNodes = [];
+      for (const s of deepStars) {
+        s.phase += s.twinkleSpeed;
+        s.y -= s.driftY;
+        if (s.y < -10) {
+          s.y = ch + 10;
+          s.x = Math.random() * cw;
+        }
+        const sx = ((s.x - pointer.px * 36 * s.depth) % cw + cw) % cw;
+        const sy = ((s.y - pointer.py * 28 * s.depth - smoothScrollY * 0.14 * s.depth) % ch + ch) % ch;
+        const alpha = s.baseAlpha * (0.62 + 0.38 * Math.sin(s.phase));
+
+        cCtx.globalAlpha = alpha;
+        cCtx.fillStyle = s.color;
+        cCtx.beginPath();
+        cCtx.arc(sx, sy, s.r, 0, Math.PI * 2);
+        cCtx.fill();
+
+        if (s.layer === 2) {
+          nearNodes.push({ x: sx, y: sy });
+        }
+      }
+      cCtx.globalAlpha = 1;
+
+      if (pointer.active) {
+        const weaveRadius = 155;
+        const nearCursor = nearNodes.filter((n) => Math.hypot(n.x - pointer.x, n.y - pointer.y) < weaveRadius);
+        cCtx.lineWidth = 0.85;
+        for (let i = 0; i < nearCursor.length; i++) {
+          const a = nearCursor[i];
+          const distP = Math.hypot(a.x - pointer.x, a.y - pointer.y);
+          const pAlpha = (1 - distP / weaveRadius) * 0.38;
+          cCtx.strokeStyle = `rgba(243, 213, 141, ${pAlpha})`;
+          cCtx.beginPath();
+          cCtx.moveTo(pointer.x, pointer.y);
+          cCtx.lineTo(a.x, a.y);
+          cCtx.stroke();
+
+          for (let j = i + 1; j < nearCursor.length; j++) {
+            const b = nearCursor[j];
+            const d = Math.hypot(a.x - b.x, a.y - b.y);
+            if (d < 110) {
+              cCtx.strokeStyle = `rgba(255, 241, 201, ${(1 - d / 110) * 0.28})`;
+              cCtx.beginPath();
+              cCtx.moveTo(a.x, a.y);
+              cCtx.lineTo(b.x, b.y);
+              cCtx.stroke();
+            }
+          }
+        }
+      }
+
+      for (const h of heroStars) {
+        h.phase += h.speed;
+        const hx = ((h.x - pointer.px * 44 * h.depth) % cw + cw) % cw;
+        const hy = ((h.y - pointer.py * 34 * h.depth - smoothScrollY * 0.18 * h.depth) % ch + ch) % ch;
+        const twinkle = 0.55 + 0.45 * Math.sin(h.phase);
+        drawDiffractionStar(
+          hx, hy,
+          h.size * (0.88 + 0.22 * twinkle),
+          h.spikeLen * (0.78 + 0.34 * twinkle),
+          h.sixPoint,
+          twinkle,
+          h.core,
+          h.glow
+        );
+      }
+
+      for (const m of dustMotes) {
+        m.y -= m.vy;
+        m.phase += 0.018;
+        m.x += Math.sin(m.phase) * m.sway;
+        if (m.y < -16) {
+          m.y = ch + 16;
+          m.x = Math.random() * cw;
+        }
+        const mg = cCtx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 2.2);
+        mg.addColorStop(0, `rgba(255, 241, 201, ${m.alpha})`);
+        mg.addColorStop(1, "rgba(243, 213, 141, 0)");
+        cCtx.fillStyle = mg;
+        cCtx.beginPath();
+        cCtx.arc(m.x, m.y, m.r * 2.2, 0, Math.PI * 2);
+        cCtx.fill();
+      }
+
+      if (Math.random() < 0.014) {
+        spawnMeteor(Math.random() < 0.28);
+      }
+
+      for (let i = meteors.length - 1; i >= 0; i--) {
+        const m = meteors[i];
+        m.x += m.vx;
+        m.y += m.vy;
+        m.life -= m.decay;
+
+        if (Math.random() < 0.65) {
+          meteorSparks.push({
+            x: m.x,
+            y: m.y,
+            vx: -m.vx * 0.12 + (Math.random() - 0.5) * 1.4,
+            vy: -m.vy * 0.12 + (Math.random() - 0.5) * 1.4,
+            r: Math.random() * 1.3 + 0.4,
+            life: 0.75
+          });
+        }
+
+        if (m.life <= 0) {
+          meteors.splice(i, 1);
+          continue;
+        }
+
+        const mag = Math.hypot(m.vx, m.vy) || 1;
+        const tailX = m.x - (m.vx / mag) * m.len * m.life;
+        const tailY = m.y - (m.vy / mag) * m.len * m.life;
+
+        const grad = cCtx.createLinearGradient(m.x, m.y, tailX, tailY);
+        grad.addColorStop(0, `rgba(255, 253, 248, ${m.life})`);
+        grad.addColorStop(0.28, `rgba(255, 241, 201, ${m.life * 0.75})`);
+        grad.addColorStop(1, "rgba(243, 213, 141, 0)");
+
+        cCtx.strokeStyle = grad;
+        cCtx.lineWidth = m.width;
+        cCtx.lineCap = "round";
+        cCtx.beginPath();
+        cCtx.moveTo(m.x, m.y);
+        cCtx.lineTo(tailX, tailY);
+        cCtx.stroke();
+
+        cCtx.fillStyle = `rgba(255, 255, 255, ${m.life})`;
+        cCtx.beginPath();
+        cCtx.arc(m.x, m.y, m.width * 1.15, 0, Math.PI * 2);
+        cCtx.fill();
+      }
+
+      for (let i = meteorSparks.length - 1; i >= 0; i--) {
+        const sp = meteorSparks[i];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.life -= 0.032;
+        if (sp.life <= 0) {
+          meteorSparks.splice(i, 1);
+          continue;
+        }
+        cCtx.fillStyle = `rgba(255, 241, 201, ${sp.life})`;
+        cCtx.beginPath();
+        cCtx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+        cCtx.fill();
+      }
+
+      for (let i = cursorDust.length - 1; i >= 0; i--) {
+        const d = cursorDust[i];
+        d.x += d.vx;
+        d.y += d.vy;
+        d.life -= 0.028;
+        if (d.life <= 0) {
+          cursorDust.splice(i, 1);
+          continue;
+        }
+        cCtx.fillStyle = d.color;
+        cCtx.globalAlpha = d.life;
+        cCtx.beginPath();
+        cCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        cCtx.fill();
+      }
+      cCtx.globalAlpha = 1;
+
+      fxCtx.clearRect(0, 0, cw, ch);
+      for (let i = fxParticles.length - 1; i >= 0; i--) {
+        const p = fxParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.055;
+        p.vx *= 0.985;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          fxParticles.splice(i, 1);
+          continue;
+        }
+        fxCtx.globalAlpha = Math.max(0, p.life);
+        fxCtx.fillStyle = p.color;
+        fxCtx.beginPath();
+        fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        fxCtx.fill();
+      }
+      fxCtx.globalAlpha = 1;
+
+      requestAnimationFrame(animateCosmos);
+    }
+
+    function onCosmosPointer(x, y) {
+      pointer.x = x;
+      pointer.y = y;
+      pointer.tx = (x / cw - 0.5) * 2;
+      pointer.ty = (y / ch - 0.5) * 2;
+      pointer.active = true;
+
+      if (Math.random() < 0.45) {
+        cursorDust.push({
+          x,
+          y,
+          vx: (Math.random() - 0.5) * 0.7,
+          vy: Math.random() * 0.45 + 0.15,
+          r: Math.random() * 1.6 + 0.6,
+          color: Math.random() > 0.35 ? "#fff1c9" : "#e8b4a8",
+          life: 0.75
+        });
+      }
+    }
+
+    window.addEventListener("mousemove", (e) => onCosmosPointer(e.clientX, e.clientY));
+    window.addEventListener("mouseleave", () => { pointer.active = false; });
+    window.addEventListener("touchmove", (e) => {
+      if (e.touches[0]) onCosmosPointer(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    window.addEventListener("touchend", () => { pointer.active = false; });
+
+    /* ==========================================================================
+       SECTION 1: ARABESQUE GATE + LIVE COUNTDOWN TIMER LOCK
+       ========================================================================== */
+    function initGateway() {
+      const gateway = document.getElementById("gateway");
+      const kicker = document.getElementById("gate-kicker");
+      const titleEl = document.getElementById("gate-title");
+      const promptEl = document.getElementById("gate-prompt");
+      const countdownPanel = document.getElementById("countdown-panel");
+      const unlockPanel = document.getElementById("unlock-panel");
+
+      const cdDays = document.getElementById("cd-days");
+      const cdHours = document.getElementById("cd-hours");
+      const cdMins = document.getElementById("cd-mins");
+      const cdSecs = document.getElementById("cd-secs");
+
+      const btn = document.getElementById("medallion-btn");
+      const quick = document.getElementById("quick-open");
+      const fill = document.getElementById("hold-fill");
+      const circ = 465;
+
+      let holding = false;
+      let startTs = 0;
+      let opened = false;
+      let countdownTimer = null;
+      const holdMs = 1200;
+
+      const params = new URLSearchParams(window.location.search);
+      const isPreview = params.get("preview") === "1";
+      const targetTime = new Date(SITE_CONFIG.unlockDate).getTime();
+
+      function showUnlockMedallion(celebrate = false) {
+        if (countdownTimer) {
+          clearInterval(countdownTimer);
+          countdownTimer = null;
+        }
+        countdownPanel.classList.remove("active");
+        unlockPanel.classList.add("active");
+        titleEl.textContent = `${SITE_CONFIG.recipientName}yim, ${SITE_CONFIG.birthdayDate} — seni menga tuhfa qilgan kun...`;
+        promptEl.textContent = "Yuragimdan chiqqan sovg‘ani ochish uchun doirani bosib tur";
+        if (celebrate) {
+          spawnGoldBurst(cw / 2, ch / 2, 110);
+          sound.playChord();
+        }
+      }
+
+      function showCountdown() {
+        countdownPanel.classList.add("active");
+        unlockPanel.classList.remove("active");
+        titleEl.textContent = `${SITE_CONFIG.recipientName}yim, tug‘ilgan kuning yaqinlashmoqda...`;
+        promptEl.textContent = "Senga atalgan maxsus sovg‘am 29-noyabrga o‘tar kechasi, soat 00:00 da ochiladi";
+
+        const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
+
+        const updateTimer = () => {
+          const diff = targetTime - Date.now();
+          if (diff <= 0) {
+            cdDays.textContent = "00";
+            cdHours.textContent = "00";
+            cdMins.textContent = "00";
+            cdSecs.textContent = "00";
+            showUnlockMedallion(true);
+            return;
+          }
+          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+          const mins = Math.floor((diff / (1000 * 60)) % 60);
+          const secs = Math.floor((diff / 1000) % 60);
+
+          cdDays.textContent = pad(days);
+          cdHours.textContent = pad(hours);
+          cdMins.textContent = pad(mins);
+          cdSecs.textContent = pad(secs);
+        };
+
+        updateTimer();
+        countdownTimer = setInterval(updateTimer, 1000);
+      }
+
+      // Secret 5-tap preview bypass on kicker badge for testing before midnight
+      let secretTaps = 0;
+      let secretTimer = null;
+      kicker.addEventListener("click", () => {
+        if (!countdownPanel.classList.contains("active")) return;
+        secretTaps++;
+        clearTimeout(secretTimer);
+        if (secretTaps >= 5) {
+          secretTaps = 0;
+          showUnlockMedallion(true);
+        } else {
+          secretTimer = setTimeout(() => { secretTaps = 0; }, 1800);
+        }
+      });
+
+      if (SITE_CONFIG.enableCountdownLock && !isPreview && !Number.isNaN(targetTime) && Date.now() < targetTime) {
+        showCountdown();
+      } else {
+        showUnlockMedallion(false);
+      }
+
+      function unlock() {
+        if (opened) return;
+        opened = true;
+        fill.style.strokeDashoffset = 0;
+        gateway.classList.add("opening");
+        document.body.classList.remove("locked");
+
+        spawnGoldBurst(cw / 2, ch / 2, 130);
+        sound.playChord();
+        setTimeout(() => sound.start(), 750);
+        setTimeout(() => gateway.classList.add("done"), 1300);
+      }
+
+      function tick(ts) {
+        if (!holding || opened) return;
+        const pct = Math.min((ts - startTs) / holdMs, 1);
+        fill.style.strokeDashoffset = circ * (1 - pct);
+        if (pct >= 1) unlock();
+        else requestAnimationFrame(tick);
+      }
+
+      function begin(e) {
+        e.preventDefault();
+        if (opened) return;
+        sound.init();
+        holding = true;
+        btn.classList.add("holding");
+        startTs = performance.now();
+        requestAnimationFrame(tick);
+      }
+
+      function cancel() {
+        if (opened) return;
+        holding = false;
+        btn.classList.remove("holding");
+        fill.style.transition = "stroke-dashoffset 0.25s ease";
+        fill.style.strokeDashoffset = circ;
+        setTimeout(() => { fill.style.transition = "none"; }, 260);
+      }
+
+      btn.addEventListener("mousedown", begin);
+      btn.addEventListener("touchstart", begin, { passive: false });
+      window.addEventListener("mouseup", cancel);
+      window.addEventListener("touchend", cancel);
+      quick.addEventListener("click", unlock);
+    }
+
+    /* ==========================================================================
+       SECTION 2: 3D INTERACTIVE PARTICLE MORPHING HERO (1,600 PARTICLES)
+       ========================================================================== */
+    const heroCanvas = document.getElementById("hero-particle-canvas");
+    const heroCtx = heroCanvas.getContext("2d");
+    let heroParticles = [];
+    const heroPointer = { x: -9999, y: -9999, active: false };
+    let heroW = 800;
+    let heroH = 320;
+    const shapesOrder = ["name", "date", "hilol", "yurak"];
+    let currentShapeIdx = 0;
+    let autoCycleTimer = null;
+
+    function buildShapeTargets(targetShape) {
+      const off = document.createElement("canvas");
+      off.width = Math.max(300, Math.floor(heroW));
+      off.height = Math.max(200, Math.floor(heroH));
+      const ctx = off.getContext("2d");
+      const cx = off.width / 2;
+      const cy = off.height / 2;
+      const total = 1600;
+
+      if (targetShape === "yurak") {
+        const pts = [];
+        const sc = Math.min(off.width, off.height) * 0.024;
+        for (let i = 0; i < total; i++) {
+          const t = (i / total) * Math.PI * 2;
+          const fill = Math.sqrt(Math.random());
+          const hx = 16 * Math.pow(Math.sin(t), 3);
+          const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+          pts.push({ x: cx + hx * sc * fill, y: cy + hy * sc * fill + 8 });
+        }
+        return pts;
+      }
+
+      ctx.clearRect(0, 0, off.width, off.height);
+      ctx.fillStyle = "#ffffff";
+
+      if (targetShape === "hilol") {
+        const r = Math.min(off.width, off.height) * 0.34;
+        ctx.beginPath();
+        ctx.arc(cx - r * 0.12, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(cx + r * 0.24, cy - r * 0.1, r * 0.82, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalCompositeOperation = "source-over";
+        const sx = cx + r * 0.58;
+        const sy = cy - r * 0.24;
+        const sr = r * 0.22;
+        ctx.beginPath();
+        for (let i = 0; i < 16; i++) {
+          const rad = i % 2 === 0 ? sr : sr * 0.42;
+          const a = (i * Math.PI) / 8;
+          const px = sx + Math.cos(a) * rad;
+          const py = sy + Math.sin(a) * rad;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        const text = targetShape === "date" ? "29.11" : SITE_CONFIG.recipientName.toUpperCase();
+        let size = Math.min(off.width * 0.23, off.height * 0.56, 146);
+        ctx.font = `700 ${size}px 'Cinzel Decorative', 'Cormorant Garamond', serif`;
+        const w = ctx.measureText(text).width;
+        if (w > off.width * 0.88 && w > 0) {
+          size = size * ((off.width * 0.88) / w);
+          ctx.font = `700 ${size}px 'Cinzel Decorative', 'Cormorant Garamond', serif`;
+        }
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(text, cx, cy);
+      }
+
+      const data = ctx.getImageData(0, 0, off.width, off.height).data;
+      const raw = [];
+      const step = off.width < 520 ? 3 : 4;
+      for (let y = 0; y < off.height; y += step) {
+        for (let x = 0; x < off.width; x += step) {
+          if (data[(y * off.width + x) * 4 + 3] > 128) raw.push({ x, y });
+        }
+      }
+      const res = [];
+      if (!raw.length) return res;
+      for (let i = 0; i < total; i++) {
+        const pt = raw[Math.floor((i / total) * raw.length)];
+        res.push({
+          x: pt.x + (Math.random() - 0.5) * 1.4,
+          y: pt.y + (Math.random() - 0.5) * 1.4
+        });
+      }
+      return res;
+    }
+
+    function setHeroShape(targetShape) {
+      const targets = buildShapeTargets(targetShape);
+      if (!targets.length) return;
+
+      const colors = ["#fff1c9", "#f3d58d", "#f7f4ec", "#e8b4a8"];
+      if (!heroParticles.length) {
+        heroParticles = targets.map((t) => ({
+          x: Math.random() * heroW,
+          y: Math.random() * heroH,
+          tx: t.x,
+          ty: t.y,
+          vx: 0,
+          vy: 0,
+          r: Math.random() * 1.8 + 0.85,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+      } else {
+        for (let i = 0; i < heroParticles.length; i++) {
+          const t = targets[i % targets.length];
+          heroParticles[i].tx = t.x;
+          heroParticles[i].ty = t.y;
+        }
+      }
+      document.querySelectorAll(".morph-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.shape === targetShape);
+      });
+    }
+
+    function resizeHero() {
+      const box = document.getElementById("hero-canvas-stage").getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      heroW = Math.max(300, box.width);
+      heroH = Math.max(200, box.height);
+      heroCanvas.width = heroW * dpr;
+      heroCanvas.height = heroH * dpr;
+      if (heroCtx) heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      setHeroShape(shapesOrder[currentShapeIdx]);
+    }
+
+    function animateHero() {
+      if (!heroCtx) return;
+      heroCtx.clearRect(0, 0, heroW, heroH);
+      const radius = 85;
+      for (const p of heroParticles) {
+        p.vx += (p.tx - p.x) * 0.065;
+        p.vy += (p.ty - p.y) * 0.065;
+        if (heroPointer.active) {
+          const dx = p.x - heroPointer.x;
+          const dy = p.y - heroPointer.y;
+          const d = Math.hypot(dx, dy);
+          if (d < radius && d > 0.1) {
+            const f = (radius - d) / radius;
+            const ang = Math.atan2(dy, dx);
+            p.vx += Math.cos(ang) * f * 8;
+            p.vy += Math.sin(ang) * f * 8;
+          }
+        }
+        p.vx *= 0.82;
+        p.vy *= 0.82;
+        p.x += p.vx;
+        p.y += p.vy;
+
+        heroCtx.fillStyle = p.color;
+        heroCtx.beginPath();
+        heroCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        heroCtx.fill();
+      }
+      requestAnimationFrame(animateHero);
+    }
+
+    function initHeroControls() {
+      const move = (cx, cy) => {
+        const r = heroCanvas.getBoundingClientRect();
+        heroPointer.x = cx - r.left;
+        heroPointer.y = cy - r.top;
+        heroPointer.active = true;
+      };
+      heroCanvas.addEventListener("mousemove", (e) => move(e.clientX, e.clientY));
+      heroCanvas.addEventListener("mouseleave", () => { heroPointer.active = false; });
+      heroCanvas.addEventListener("touchmove", (e) => {
+        if (e.touches[0]) move(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      heroCanvas.addEventListener("touchend", () => { heroPointer.active = false; });
+
+      const resetAuto = () => {
+        if (autoCycleTimer) clearInterval(autoCycleTimer);
+        autoCycleTimer = setInterval(() => {
+          currentShapeIdx = (currentShapeIdx + 1) % shapesOrder.length;
+          setHeroShape(shapesOrder[currentShapeIdx]);
+        }, 6800);
+      };
+
+      document.querySelectorAll(".morph-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = shapesOrder.indexOf(btn.dataset.shape);
+          if (idx !== -1) {
+            currentShapeIdx = idx;
+            setHeroShape(btn.dataset.shape);
+            sound.playHarpNote(659.25, 0.7, 0.045);
+            resetAuto();
+          }
+        });
+      });
+      resetAuto();
+    }
+
+    /* ==========================================================================
+       SECTION 3: 3D TILT EMBLEM
+       ========================================================================== */
+    function initEmblemTilt() {
+      const stage = document.getElementById("emblem-stage");
+      const el = document.getElementById("emblem-3d");
+      stage.addEventListener("mousemove", (e) => {
+        const r = stage.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = `rotateY(${x * 24}deg) rotateX(${-y * 24}deg)`;
+      });
+      stage.addEventListener("mouseleave", () => {
+        el.style.transform = "rotateY(0deg) rotateX(0deg)";
+      });
+    }
+
+    /* ==========================================================================
+       SECTION 4: INTERACTIVE 3-TIER BIRTHDAY CAKE & MIC BLOW-OUT
+       ========================================================================== */
+    function initCake() {
+      const group = document.getElementById("svg-candles-group");
+      const glow = document.getElementById("cake-glow");
+      const micBtn = document.getElementById("mic-btn");
+      const blowAllBtn = document.getElementById("blow-all-btn");
+      const relightBtn = document.getElementById("relight-btn");
+      const meter = document.getElementById("breath-meter");
+      const fill = document.getElementById("breath-fill");
+      const pctEl = document.getElementById("breath-pct");
+      const hint = document.getElementById("cake-hint");
+      const banner = document.getElementById("dua-banner");
+
+      const ns = "http://www.w3.org/2000/svg";
+      const xs = [126, 148, 170, 192, 214];
+      let candles = [];
+      let stream = null;
+      let micAudioCtx = null;
+      let rafId = null;
+      let lastBlow = 0;
+
+      function build() {
+        group.innerHTML = "";
+        candles = [];
+        xs.forEach((x, idx) => {
+          const g = document.createElementNS(ns, "g");
+          g.setAttribute("class", "svg-candle");
+          g.innerHTML = `
+            <rect x="${x - 4}" y="58" width="8" height="38" rx="3" fill="url(#goldTrim)" stroke="#fdfbf7" stroke-width="0.6"/>
+            <line x1="${x}" y1="53" x2="${x}" y2="58" stroke="#2c2218" stroke-width="1.6"/>
+            <g class="svg-flame">
+              <ellipse cx="${x}" cy="42" rx="7" ry="13" fill="url(#flameGrad)" />
+              <ellipse cx="${x}" cy="46" rx="2.8" ry="5.5" fill="#ffffff" />
+            </g>
+            <circle class="svg-smoke" cx="${x}" cy="46" r="5" fill="rgba(247,244,236,0.48)" />
+          `;
+          g.addEventListener("click", () => blowOut(idx));
+          g.addEventListener("touchstart", (e) => {
+            e.preventDefault();
+            blowOut(idx);
+          }, { passive: false });
+          group.appendChild(g);
+          candles.push({ el: g, lit: true });
+        });
+        updateGlow();
+      }
+
+      function updateGlow() {
+        const lit = candles.filter((c) => c.lit).length;
+        glow.style.opacity = (lit / candles.length).toFixed(2);
+      }
+
+      function blowOut(i) {
+        if (!candles[i] || !candles[i].lit) return;
+        candles[i].lit = false;
+        candles[i].el.classList.add("blown");
+        sound.playHarpNote(350 + i * 55, 0.5, 0.04);
+        updateGlow();
+
+        const rem = candles.filter((c) => c.lit).length;
+        if (rem === 0) {
+          stopMic();
+          hint.textContent = "Barcha shamlar o‘chdi! Tug‘ilgan kuning bilan, Zahroyim!";
+          banner.classList.add("show");
+          sound.playChord([523.25, 659.25, 783.99, 1046.5, 1318.5]);
+          for (let k = 0; k < 4; k++) {
+            setTimeout(() => {
+              spawnGoldBurst(
+                cw * (0.2 + Math.random() * 0.6),
+                ch * (0.2 + Math.random() * 0.35),
+                95
+              );
+            }, k * 250);
+          }
+        } else {
+          hint.textContent = `Yana ${rem} ta sham qoldi, sevgilim...`;
+        }
+      }
+
+      function stopMic() {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = null;
+        if (stream) {
+          stream.getTracks().forEach((t) => t.stop());
+          stream = null;
+        }
+        if (micAudioCtx) {
+          micAudioCtx.close().catch(() => {});
+          micAudioCtx = null;
+        }
+        meter.classList.remove("active");
+        micBtn.textContent = "🎙️ Mikrofon bilan puflash";
+      }
+
+      async function toggleMic() {
+        if (stream) {
+          stopMic();
+          hint.textContent = "Mikrofon o‘chirildi. Shamlarga bosib ham o‘chirishing mumkin.";
+          return;
+        }
+        try {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            hint.textContent = "Brauzering mikrofonni qo‘llamadi. Shamlarga bosib o‘chir, sevgilim.";
+            return;
+          }
+          stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const AC = window.AudioContext || window.webkitAudioContext;
+          micAudioCtx = new AC();
+          const src = micAudioCtx.createMediaStreamSource(stream);
+          const analyser = micAudioCtx.createAnalyser();
+          analyser.fftSize = 256;
+          src.connect(analyser);
+          const arr = new Uint8Array(analyser.frequencyBinCount);
+
+          meter.classList.add("active");
+          micBtn.textContent = "⏹️ Mikrofonni to‘xtatish";
+          hint.textContent = "Mikrofon yoqildi! Endi ekranga qarab pufla, Zahroyim...";
+
+          const listen = () => {
+            if (!stream) return;
+            analyser.getByteFrequencyData(arr);
+            let sum = 0;
+            for (let i = 0; i < arr.length; i++) sum += arr[i];
+            const avg = sum / arr.length;
+            const pct = Math.min(100, Math.round((avg / 72) * 100));
+            fill.style.width = `${pct}%`;
+            pctEl.textContent = `${pct}%`;
+
+            const now = performance.now();
+            if (avg > 32 && now - lastBlow > 300) {
+              const next = candles.findIndex((c) => c.lit);
+              if (next !== -1) {
+                lastBlow = now;
+                blowOut(next);
+              }
+            }
+            rafId = requestAnimationFrame(listen);
+          };
+          listen();
+        } catch (err) {
+          hint.textContent = "Mikrofonga ruxsat berilmadi. Shamlarga bosib yoki «Barchasini puflash» tugmasini bos, sevgilim.";
+        }
+      }
+
+      micBtn.addEventListener("click", toggleMic);
+      blowAllBtn.addEventListener("click", () => {
+        candles.forEach((c, idx) => {
+          if (c.lit) setTimeout(() => blowOut(idx), idx * 140);
+        });
+      });
+      relightBtn.addEventListener("click", () => {
+        banner.classList.remove("show");
+        hint.textContent = "Shamlar qayta yondi! Yana ezgu niyat qil, sevgilim.";
+        candles.forEach((c) => {
+          c.lit = true;
+          c.el.classList.remove("blown");
+        });
+        updateGlow();
+        sound.playHarpNote(587.33, 0.7, 0.05);
+      });
+      build();
+    }
+
+    /* ==========================================================================
+       SECTION 5: "SENGA ATALGAN YETTI YULDUZ" (CRESCENT CONSTELLATION)
+       ========================================================================== */
+    function initConstellation() {
+      const canvas = document.getElementById("constellation-canvas");
+      const ctx = canvas.getContext("2d");
+      const counterEl = document.getElementById("dua-counter");
+      const titleEl = document.getElementById("dua-title");
+      const textEl = document.getElementById("dua-text");
+      const hiddenEl = document.getElementById("hidden-blessing");
+
+      let w = 800;
+      let h = 380;
+      const litSet = new Set();
+      let activeIdx = -1;
+      let nodes = [];
+      let bgDots = [];
+      let time = 0;
+
+      const relPos = [
+        { rx: 0.24, ry: 0.22 },
+        { rx: 0.19, ry: 0.44 },
+        { rx: 0.24, ry: 0.67 },
+        { rx: 0.39, ry: 0.80 },
+        { rx: 0.58, ry: 0.78 },
+        { rx: 0.74, ry: 0.63 },
+        { rx: 0.80, ry: 0.36 }
+      ];
+
+      function resize() {
+        const r = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = Math.max(300, r.width);
+        h = Math.max(280, r.height);
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        nodes = relPos.map((p, i) => ({
+          x: p.rx * w,
+          y: p.ry * h,
+          title: SITE_CONFIG.duaStars[i].title,
+          text: SITE_CONFIG.duaStars[i].text
+        }));
+
+        bgDots = Array.from({ length: 65 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.2 + 0.3,
+          a: Math.random() * 0.45 + 0.15
+        }));
+      }
+
+      function draw() {
+        if (!ctx) return;
+        time += 0.03;
+        ctx.clearRect(0, 0, w, h);
+
+        for (const d of bgDots) {
+          ctx.fillStyle = `rgba(255, 241, 201, ${d.a})`;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        for (let i = 0; i < nodes.length - 1; i++) {
+          const a = nodes[i];
+          const b = nodes[i + 1];
+          const bothLit = litSet.has(i) && litSet.has(i + 1);
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = bothLit ? "rgba(255, 241, 201, 0.9)" : "rgba(243, 213, 141, 0.22)";
+          ctx.lineWidth = bothLit ? 2.2 : 1.2;
+          ctx.setLineDash(bothLit ? [] : [5, 5]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        nodes.forEach((n, idx) => {
+          const isLit = litSet.has(idx);
+          const pulse = 1 + 0.2 * Math.sin(time + idx);
+
+          const grad = ctx.createRadialGradient(n.x, n.y, 2, n.x, n.y, isLit ? 28 : 18);
+          grad.addColorStop(0, isLit ? "rgba(255, 241, 201, 0.78)" : "rgba(243, 213, 141, 0.32)");
+          grad.addColorStop(1, "rgba(243, 213, 141, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, (isLit ? 26 : 16) * pulse, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = isLit ? "#ffffff" : "#fff1c9";
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, isLit ? 6.5 : 5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.font = `${idx === activeIdx ? "600" : "400"} 12px 'Plus Jakarta Sans', sans-serif`;
+          ctx.textAlign = "center";
+          ctx.fillStyle = isLit ? "#fff1c9" : "rgba(247, 244, 236, 0.74)";
+          ctx.fillText(n.title, n.x, n.y + 24);
+        });
+
+        requestAnimationFrame(draw);
+      }
+
+      canvas.addEventListener("click", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+
+        nodes.forEach((n, idx) => {
+          if (Math.hypot(mx - n.x, my - n.y) < 34) {
+            litSet.add(idx);
+            activeIdx = idx;
+            sound.playStarNote(idx);
+            titleEl.textContent = `✦ ${n.title}`;
+            textEl.textContent = n.text;
+            counterEl.textContent = `★ 7 tadan ${litSet.size} tasi ochildi`;
+
+            if (litSet.size === 7 && !hiddenEl.classList.contains("show")) {
+              hiddenEl.classList.add("show");
+              sound.playChord([523.25, 659.25, 783.99, 1046.5]);
+              spawnGoldBurst(e.clientX, e.clientY, 100);
+            }
+          }
+        });
+      });
+
+      resize();
+      window.addEventListener("resize", resize);
+      draw();
+    }
+
+    /* ==========================================================================
+       SECTION 6: "SENI NEGA BUNCHALAR SEVAMAN?" (6 3D FLIP CARDS)
+       ========================================================================== */
+    function getCardSVG(type) {
+      const svgs = {
+        crescent: `<svg viewBox="0 0 120 120" width="94" height="94" fill="none"><circle cx="60" cy="60" r="46" stroke="rgba(243,213,141,0.35)" stroke-dasharray="4 4"/><path d="M70 28A32 32 0 1 0 88 80A25 25 0 1 1 70 28Z" fill="#fff1c9"/><circle cx="80" cy="40" r="3" fill="#f7f4ec"/></svg>`,
+        rose: `<svg viewBox="0 0 120 120" width="94" height="94" fill="none"><circle cx="60" cy="60" r="44" stroke="rgba(232,180,168,0.38)"/><path d="M60 32C70 42 74 52 60 66C46 52 50 42 60 32Z" fill="#f7f4ec" opacity="0.92"/><path d="M38 56C48 52 56 58 60 68C48 72 40 66 38 56Z" fill="#e8b4a8" opacity="0.88"/><path d="M82 56C72 52 64 58 60 68C72 72 80 66 82 56Z" fill="#e8b4a8" opacity="0.88"/><line x1="60" y1="68" x2="60" y2="92" stroke="#f3d58d" stroke-width="1.8"/></svg>`,
+        pearl: `<svg viewBox="0 0 120 120" width="94" height="94" fill="none"><circle cx="60" cy="60" r="44" stroke="rgba(243,213,141,0.35)" stroke-dasharray="3 5"/><circle cx="60" cy="60" r="22" fill="url(#pearlCardGrad)" stroke="#fff1c9" stroke-width="1.4"/><defs><radialGradient id="pearlCardGrad" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="65%" stop-color="#f3ead8"/><stop offset="100%" stop-color="#c9b48a"/></radialGradient></defs></svg>`,
+        lantern: `<svg viewBox="0 0 120 120" width="94" height="94" fill="none"><line x1="60" y1="18" x2="60" y2="32" stroke="#f3d58d" stroke-width="1.6"/><path d="M46 38H74L80 56L70 86H50L40 56L46 38Z" stroke="#fff1c9" stroke-width="1.6" fill="rgba(243,213,141,0.16)"/><circle cx="60" cy="60" r="7" fill="#fff1c9"/></svg>`,
+        star: `<svg viewBox="0 0 120 120" width="94" height="94" fill="none"><path d="M60 20L69 51L100 60L69 69L60 100L51 69L20 60L51 51Z" fill="#fff1c9" opacity="0.92"/><circle cx="60" cy="60" r="6" fill="#061316"/></svg>`,
+        rub: `<svg viewBox="0 0 120 120" width="94" height="94" fill="none"><rect x="34" y="34" width="52" height="52" stroke="#f3d58d" stroke-width="1.5"/><rect x="34" y="34" width="52" height="52" transform="rotate(45 60 60)" stroke="#fff1c9" stroke-width="1.5"/><circle cx="60" cy="60" r="10" fill="rgba(243,213,141,0.3)" stroke="#fff1c9" stroke-width="1.2"/></svg>`
+      };
+      return svgs[type] || svgs.crescent;
+    }
+
+    function initMemoryCards() {
+      const grid = document.getElementById("cards-grid");
+      grid.innerHTML = "";
+      SITE_CONFIG.memoryCards.forEach((c) => {
+        const wrap = document.createElement("div");
+        wrap.className = "flip-wrap";
+        const visual = c.imageUrl
+          ? `<img src="${c.imageUrl}" alt="${c.title}" loading="lazy" />`
+          : getCardSVG(c.icon);
+
+        wrap.innerHTML = `
+          <div class="flip-card">
+            <div class="flip-face flip-front">
+              <div class="card-visual-box">${visual}</div>
+              <div class="card-front-title">${c.title}</div>
+              <div class="card-tap-hint">Bosib och, sevgilim ✦</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="flip-back-quote">“${c.message}”</div>
+              <div class="card-tap-hint">↺ Qayta aylantirish</div>
+            </div>
+          </div>
+        `;
+
+        const cardEl = wrap.querySelector(".flip-card");
+        wrap.addEventListener("mousemove", (e) => {
+          if (window.innerWidth < 768 || wrap.classList.contains("flipped")) return;
+          const r = wrap.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          cardEl.style.transform = `rotateY(${x * 15}deg) rotateX(${-y * 15}deg)`;
+        });
+        wrap.addEventListener("mouseleave", () => {
+          if (!wrap.classList.contains("flipped")) cardEl.style.transform = "";
+        });
+        wrap.addEventListener("click", () => {
+          cardEl.style.transform = "";
+          wrap.classList.toggle("flipped");
+          sound.playHarpNote(wrap.classList.contains("flipped") ? 740 : 523, 0.5, 0.04);
+        });
+        grid.appendChild(wrap);
+      });
+    }
+
+    /* ==========================================================================
+       SECTION 7: HILOL MUHRLI MAKTUB
+       ========================================================================== */
+    function initLetter() {
+      const env = document.getElementById("envelope-wrap");
+      const paper = document.getElementById("parchment-letter");
+      let opened = false;
+
+      function open() {
+        if (opened) return;
+        opened = true;
+        env.classList.add("opened");
+        sound.playChord();
+        setTimeout(() => {
+          paper.classList.add("show");
+          paper.querySelectorAll(".parchment-body p").forEach((p, i) => {
+            setTimeout(() => p.classList.add("revealed"), 320 + i * 480);
+          });
+        }, 460);
+      }
+
+      env.addEventListener("click", open);
+      env.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
+        }
+      });
+    }
+
+    /* ==========================================================================
+       SECTION 8: "ORZULARIMIZNI OSMONGA UCHIRAMIZ" (LANTERNS & FIREWORKS)
+       ========================================================================== */
+    function initLanternSky() {
+      const canvas = document.getElementById("lantern-canvas");
+      const ctx = canvas.getContext("2d");
+      const input = document.getElementById("lantern-input");
+      const launchBtn = document.getElementById("launch-lantern-btn");
+      const fwBtn = document.getElementById("launch-firework-btn");
+
+      let w = 800;
+      let h = 480;
+      let stars = [];
+      const lanterns = [];
+      const fireworks = [];
+
+      function resize() {
+        const r = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = Math.max(300, r.width);
+        h = Math.max(360, r.height);
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        stars = Array.from({ length: 95 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h * 0.84,
+          r: Math.random() * 1.4 + 0.3,
+          a: Math.random() * 0.65 + 0.2
+        }));
+      }
+
+      function addLantern(wish = "", startY = h + 30) {
+        lanterns.push({
+          x: w * (0.14 + Math.random() * 0.72),
+          y: startY,
+          vy: 0.45 + Math.random() * 0.42,
+          phase: Math.random() * Math.PI * 2,
+          sway: 0.35 + Math.random() * 0.5,
+          scale: wish ? 1.15 : 0.65 + Math.random() * 0.45,
+          wish
+        });
+      }
+
+      function addFirework(x, y) {
+        const colors = ["#fff1c9", "#f3d58d", "#4fd1c5", "#e8b4a8"];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const count = 68;
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+          const spd = 1.6 + Math.random() * 4.8;
+          fireworks.push({
+            x,
+            y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            color,
+            r: Math.random() * 2.2 + 1,
+            life: 1,
+            decay: 0.014 + Math.random() * 0.012
+          });
+        }
+        sound.playHarpNote(480 + Math.random() * 360, 0.55, 0.04);
+      }
+
+      resize();
+      SITE_CONFIG.initialLanternWishes.forEach((wish, i) => {
+        addLantern(wish, h * (0.24 + i * 0.18));
+      });
+      for (let i = 0; i < 6; i++) addLantern("", Math.random() * h);
+
+      launchBtn.addEventListener("click", () => {
+        const txt = input.value.trim() || "Alloh bizni baxtli qilsin ✨";
+        addLantern(txt, h + 24);
+        input.value = "";
+        sound.playChord([523.25, 659.25, 783.99]);
+      });
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") launchBtn.click();
+      });
+      fwBtn.addEventListener("click", () => {
+        for (let i = 0; i < 4; i++) {
+          setTimeout(() => {
+            addFirework(w * (0.2 + Math.random() * 0.6), h * (0.18 + Math.random() * 0.42));
+          }, i * 240);
+        }
+      });
+      canvas.addEventListener("click", (e) => {
+        const r = canvas.getBoundingClientRect();
+        addFirework(e.clientX - r.left, e.clientY - r.top);
+      });
+      window.addEventListener("resize", resize);
+
+      function drawLantern(l) {
+        ctx.save();
+        ctx.translate(l.x, l.y);
+        ctx.scale(l.scale, l.scale);
+
+        const glow = ctx.createRadialGradient(0, 0, 2, 0, 0, 36);
+        glow.addColorStop(0, "rgba(255, 224, 140, 0.54)");
+        glow.addColorStop(1, "rgba(243, 195, 95, 0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(0, 0, 36, 0, Math.PI * 2);
+        ctx.fill();
+
+        const g = ctx.createLinearGradient(0, -18, 0, 18);
+        g.addColorStop(0, "#fff1c9");
+        g.addColorStop(0.6, "#e6a950");
+        g.addColorStop(1, "#a65e1f");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(-11, -16);
+        ctx.quadraticCurveTo(0, -22, 11, -16);
+        ctx.lineTo(8, 15);
+        ctx.quadraticCurveTo(0, 19, -8, 15);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#fffaf0";
+        ctx.beginPath();
+        ctx.arc(0, 6, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (l.wish) {
+          ctx.font = "500 12px 'Plus Jakarta Sans', sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillStyle = "rgba(247, 244, 236, 0.95)";
+          ctx.fillText(l.wish, 0, 34);
+        }
+        ctx.restore();
+      }
+
+      function animate() {
+        if (!ctx) return;
+        ctx.fillStyle = "rgba(4, 14, 18, 0.28)";
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.save();
+        ctx.fillStyle = "rgba(255, 241, 201, 0.16)";
+        ctx.beginPath();
+        ctx.arc(w - 72, 68, 26, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#051216";
+        ctx.beginPath();
+        ctx.arc(w - 62, 62, 22, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        for (const s of stars) {
+          ctx.fillStyle = `rgba(255, 241, 201, ${s.a})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        for (let i = lanterns.length - 1; i >= 0; i--) {
+          const l = lanterns[i];
+          l.y -= l.vy;
+          l.phase += 0.02;
+          l.x += Math.sin(l.phase) * l.sway;
+          drawLantern(l);
+          if (l.y < -60) {
+            if (!l.wish) {
+              l.y = h + 30;
+              l.x = w * (0.1 + Math.random() * 0.8);
+            } else {
+              lanterns.splice(i, 1);
+            }
+          }
+        }
+
+        for (let i = fireworks.length - 1; i >= 0; i--) {
+          const f = fireworks[i];
+          f.x += f.vx;
+          f.y += f.vy;
+          f.vy += 0.05;
+          f.vx *= 0.985;
+          f.life -= f.decay;
+          if (f.life <= 0) {
+            fireworks.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = Math.max(0, f.life);
+          ctx.fillStyle = f.color;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    /* ==========================================================================
+       SCROLL PROGRESS & REVEAL OBSERVER
+       ========================================================================== */
+    function initScroll() {
+      const bar = document.getElementById("scroll-progress");
+      window.addEventListener("scroll", () => {
+        scrollYVal = window.scrollY;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = `${max > 0 ? (scrollYVal / max) * 100 : 0}%`;
+      }, { passive: true });
+
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              obs.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
+    }
+
+    /* ==========================================================================
+       BOOTSTRAP ON WINDOW LOAD
+       ========================================================================== */
+    window.addEventListener("load", () => {
+      try {
+        hydrateConfig();
+        initCosmosScene();
+        animateCosmos();
+
+        initGateway();
+        resizeHero();
+        initHeroControls();
+        animateHero();
+        initEmblemTilt();
+        initCake();
+        initConstellation();
+        initMemoryCards();
+        initLetter();
+        initLanternSky();
+        initScroll();
+
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => {
+            setHeroShape(shapesOrder[currentShapeIdx]);
+          });
+        }
+
+        document.getElementById("audio-toggle").addEventListener("click", () => sound.toggle());
+      } catch (err) {
+        console.error("Initialization error:", err);
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      initCosmosScene();
+      resizeHero();
+    });
+  </script>
+</body>
+</html>
